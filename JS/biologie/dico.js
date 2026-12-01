@@ -3261,44 +3261,44 @@ const gestaLiver = {
   },
 };
 //* Dictionnaire Bilan hépatique en cas de cholestase gravidique
-const cholestaseLiver = {
-  "cholestase.1": {
-    tgo: 45,
-    tgp: 50,
-    ggt: 85,
-    pal: 160,
-  },
-  "cholestase.2": {
-    tgo: 48,
-    tgp: 52,
-    ggt: 90,
-    pal: 165,
-  },
-  "cholestase.3": {
-    tgo: 46,
-    tgp: 49,
-    ggt: 87,
-    pal: 158,
-  },
-  "cholestase.4": {
-    tgo: 47,
-    tgp: 51,
-    ggt: 89,
-    pal: 162,
-  },
-  "cholestase.5": {
-    tgo: 44,
-    tgp: 48,
-    ggt: 88,
-    pal: 159,
-  },
-  "cholestase.6": {
-    tgo: 45,
-    tgp: 50,
-    ggt: 91,
-    pal: 161,
-  },
-};
+// const cholestaseLiver = {
+//   "cholestase.1": {
+//     tgo: 45,
+//     tgp: 50,
+//     ggt: 85,
+//     pal: 160,
+//   },
+//   "cholestase.2": {
+//     tgo: 48,
+//     tgp: 52,
+//     ggt: 90,
+//     pal: 165,
+//   },
+//   "cholestase.3": {
+//     tgo: 46,
+//     tgp: 49,
+//     ggt: 87,
+//     pal: 158,
+//   },
+//   "cholestase.4": {
+//     tgo: 47,
+//     tgp: 51,
+//     ggt: 89,
+//     pal: 162,
+//   },
+//   "cholestase.5": {
+//     tgo: 44,
+//     tgp: 48,
+//     ggt: 88,
+//     pal: 159,
+//   },
+//   "cholestase.6": {
+//     tgo: 45,
+//     tgp: 50,
+//     ggt: 91,
+//     pal: 161,
+//   },
+// };
 //* Dictionnaire Bilan hépatique en cas de diabète traité
 const treatedLiver = {
   "treated.1": {
