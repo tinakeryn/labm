@@ -28,8 +28,12 @@ function getNumberOfBabies() {
 //* Utiliser le bon dictionnaire
 function getDictionnary() {
   getNumberOfBabies();
-  const miscarriageReasonSelect = document.getElementById("miscarriageReasonSelect");
-  const miscarriageReason = miscarriageReasonSelect ? miscarriageReasonSelect.value : null;
+  const miscarriageReasonSelect = document.getElementById(
+    "miscarriageReasonSelect",
+  );
+  const miscarriageReason = miscarriageReasonSelect
+    ? miscarriageReasonSelect.value
+    : null;
 
   if (miscarriageReason === "molar") {
     hcgRangesToUse = hcgRangesMolar;
@@ -119,8 +123,11 @@ function formatNumberWithSpaces(number) {
 //* (nombre de bébés, stade de grossesse, grossesse à risque... ou raison + stade pour une fausse couche)
 function updateHcgButtonState() {
   const extraForm = document.getElementById("extraForm");
-  const selects = extraForm ? Array.from(extraForm.querySelectorAll("select")) : [];
-  const allFilled = selects.length > 0 && selects.every((select) => select.value !== "");
+  const selects = extraForm
+    ? Array.from(extraForm.querySelectorAll("select"))
+    : [];
+  const allFilled =
+    selects.length > 0 && selects.every((select) => select.value !== "");
 
   generateHcgButton.disabled = !allFilled;
   generateHcgButton.classList.toggle("disabledButton", !allFilled);
@@ -133,19 +140,31 @@ function generateRandomHcg(pregnancyStage) {
   // Si le stade de grossesse est rendu aléatoire
   if (pregnancyStage === "random") {
     const allowedStages = ["3-4", "4-5", "5-6", "6-8"];
-    pregnancyStage = allowedStages[Math.floor(Math.random() * allowedStages.length)];
+    pregnancyStage =
+      allowedStages[Math.floor(Math.random() * allowedStages.length)];
   } else if (pregnancyStage === "randomDenial") {
-    const allowedStages = ["16-20", "20-24", "24-28", "28-32", "32-36", "36-40"];
-    pregnancyStage = allowedStages[Math.floor(Math.random() * allowedStages.length)];
+    const allowedStages = [
+      "16-20",
+      "20-24",
+      "24-28",
+      "28-32",
+      "32-36",
+      "36-40",
+    ];
+    pregnancyStage =
+      allowedStages[Math.floor(Math.random() * allowedStages.length)];
   } else if (pregnancyStage === "2ème trimestre") {
     const allowedStages = ["16-20", "20-24"];
-    pregnancyStage = allowedStages[Math.floor(Math.random() * allowedStages.length)];
+    pregnancyStage =
+      allowedStages[Math.floor(Math.random() * allowedStages.length)];
   } else if (pregnancyStage === "3ème trimestre") {
     const allowedStages = ["24-28", "28-32", "32-36", "36-40"];
-    pregnancyStage = allowedStages[Math.floor(Math.random() * allowedStages.length)];
+    pregnancyStage =
+      allowedStages[Math.floor(Math.random() * allowedStages.length)];
   } else if (pregnancyStage === "Accouchement") {
     const allowedStages = ["36-40"];
-    pregnancyStage = allowedStages[Math.floor(Math.random() * allowedStages.length)];
+    pregnancyStage =
+      allowedStages[Math.floor(Math.random() * allowedStages.length)];
   }
   // Récupérer et "convertir" le stade de grossesse
   gestation = pregnancyStage;
@@ -154,7 +173,8 @@ function generateRandomHcg(pregnancyStage) {
   // Génère un taux dans les bornes du stade de grossesse correspondant dans le dictionnaire
   if (hcgRangesToUse[pregnancyStage]) {
     const range = hcgRangesToUse[pregnancyStage];
-    const hcgValue = Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+    const hcgValue =
+      Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
     const formattedHcg = formatNumberWithSpaces(hcgValue);
 
     return formattedHcg;
@@ -204,7 +224,9 @@ function createMiscarriage(form) {
     const selectedReason = reasonEvent.target.value;
 
     // Supprimer les options précédentes de pregnancyStageSelect si elles existent
-    const existingPregnancyStage = document.getElementById("pregnancyStageSelect");
+    const existingPregnancyStage = document.getElementById(
+      "pregnancyStageSelect",
+    );
     if (existingPregnancyStage) {
       existingPregnancyStage.remove();
     }
@@ -337,7 +359,11 @@ document.addEventListener("DOMContentLoaded", () => {
       extraForm.id = "extraForm";
 
       // Ajouter une question pour "pregnancyStageSelect" uniquement si ce n'est pas une fausse couche
-      if (selectedValue === "denial" || selectedValue === "pregnant" || isPregnant) {
+      if (
+        selectedValue === "denial" ||
+        selectedValue === "pregnant" ||
+        isPregnant
+      ) {
         addNumberOfBabiesSelector(extraForm);
         const pregnancyType = isPregnant ? "pregnant" : selectedValue;
         createPregnancyStageField(extraForm, pregnancyType);
@@ -394,7 +420,9 @@ document.addEventListener("DOMContentLoaded", () => {
 //* Générer le tableau dynamiquement
 function createHcgTable(hcgResult) {
   const hcgResultDiv = document.getElementById("hcgResult");
-  const miscarriageReasonSelect = document.getElementById("miscarriageReasonSelect");
+  const miscarriageReasonSelect = document.getElementById(
+    "miscarriageReasonSelect",
+  );
   const riskAcceptanceSelect = document.getElementById("riskAcceptance");
 
   let caseDescription = "Non applicable";
@@ -402,18 +430,28 @@ function createHcgTable(hcgResult) {
 
   if (miscarriageReasonSelect && miscarriageReasonSelect.value === "ectopic") {
     caseDescription = caseDictionary.ectopic;
-  } else if (miscarriageReasonSelect && miscarriageReasonSelect.value === "molar") {
+  } else if (
+    miscarriageReasonSelect &&
+    miscarriageReasonSelect.value === "molar"
+  ) {
     caseDescription = caseDictionary.molar;
-  } else if (miscarriageReasonSelect && miscarriageReasonSelect.value === "nonViable") {
+  } else if (
+    miscarriageReasonSelect &&
+    miscarriageReasonSelect.value === "nonViable"
+  ) {
     caseDescription = caseDictionary.nonViable;
     numberOfBabies = "Non applicable";
-  } else if (numberOfBabies !== "Non applicable" && caseDictionary[numberOfBabies]) {
+  } else if (
+    numberOfBabies !== "Non applicable" &&
+    caseDictionary[numberOfBabies]
+  ) {
     caseDescription = caseDictionary[numberOfBabies];
   }
 
   if (riskAcceptanceSelect && riskAcceptanceSelect.value === "yes") {
     caseDescription =
-      caseDictionary[riskCategory] + ", " + caseDictionary[numberOfBabies] || "Cas inconnu";
+      caseDictionary[riskCategory] + ", " + caseDictionary[numberOfBabies] ||
+      "Cas inconnu";
   }
   console.log(caseDescription);
 
@@ -434,11 +472,11 @@ function createHcgTable(hcgResult) {
       <td>${hcgResult} UI/L</td>
     </tr>
     <tr>
-      <td class="tdTitle">Nombre de bébé(s) *</td>
+      <td class="tdTitle">Nombre de bébé(s)<span class="important">*</span></td>
       <td>${numberOfBabies}</td>
     </tr>
     <tr>
-      <td class="tdTitle">Stade de la grossesse *</td>
+      <td class="tdTitle">Stade de la grossesse<span class="important">*</span></td>
       <td>${gestation}</td>
     </tr>
     <tr>
@@ -447,7 +485,7 @@ function createHcgTable(hcgResult) {
     </tr>
   </tbody>
 </table>
-<p class="resultParagraph"><span class="important">*</span> Les données "nombre de bébé(s)" et "stade de grossesse" sont à titre purement
+<p class="resultParagraph"><span class="important">*</span>Les données "nombre de bébé(s)" et "stade de grossesse" sont à titre purement
           <span class="important">indicatif</span> ! <br />Seule l'échographie réalisée par un
           gynécologue fait foi. <br />Ne pas donner ces infos aux joueurs autres que gynéco !
         </p>`;
@@ -506,7 +544,9 @@ function determineRiskyCategory() {
 
 generateHcgButton.addEventListener("click", () => {
   const pregnancyStageSelect = document.getElementById("pregnancyStageSelect");
-  const selectedPregnancyStage = pregnancyStageSelect ? pregnancyStageSelect.value : null;
+  const selectedPregnancyStage = pregnancyStageSelect
+    ? pregnancyStageSelect.value
+    : null;
 
   if (selectedPregnancyStage) {
     const hcgResult = generateRandomHcg(selectedPregnancyStage);
@@ -556,29 +596,37 @@ function generateHGPOResult() {
   if (Math.random() < gestationalDiabetesChance) {
     const keys = Object.keys(values);
     const highKey = keys[Math.floor(Math.random() * keys.length)];
-    values[highKey] = round2(randomBetween(hgpoLimits[highKey], hgpoLimits[highKey] + 0.3));
+    values[highKey] = round2(
+      randomBetween(hgpoLimits[highKey], hgpoLimits[highKey] + 0.3),
+    );
   }
 
   // Le diagnostic est calculé à partir des valeurs finales
-  const isDiabetic = Object.keys(values).some((key) => values[key] >= hgpoLimits[key]);
-  const diagnosis = isDiabetic ? "Diabète gestationnel suspecté" : "Résultat normal";
+  const isDiabetic = Object.keys(values).some(
+    (key) => values[key] >= hgpoLimits[key],
+  );
+  const diagnosis = isDiabetic
+    ? "Diabète gestationnel suspecté"
+    : "Résultat normal";
 
   return { ...values, diagnosis };
 }
 // Événement de clic pour générer le résultat HGPO
-document.getElementById("generateHGPOButton").addEventListener("click", function () {
-  const hgpoResult = generateHGPOResult();
-  const resultDiv = document.getElementById("hgpoResult");
+document
+  .getElementById("generateHGPOButton")
+  .addEventListener("click", function () {
+    const hgpoResult = generateHGPOResult();
+    const resultDiv = document.getElementById("hgpoResult");
 
-  resultDiv.classList.remove("hidden"); // Affiche le résultat
+    resultDiv.classList.remove("hidden"); // Affiche le résultat
 
-  resultDiv.innerHTML = `À jeun : ${formatGlycemia(hgpoResult.fasting)} g/L
+    resultDiv.innerHTML = `À jeun : ${formatGlycemia(hgpoResult.fasting)} g/L
     <br>1 heure : ${formatGlycemia(hgpoResult.oneHour)} g/L
     <br>2 heures : ${formatGlycemia(hgpoResult.twoHours)} g/L
     <br><strong>Diagnostic :</strong> ${hgpoResult.diagnosis}  `;
 
-  showNextElement("generateHGPOButton");
-});
+    showNextElement("generateHGPOButton");
+  });
 //? Générer un résultat HGPO aléatoire <--
 
 //? --> Calcul du risque de T21
@@ -624,37 +672,43 @@ function interpretT21Risk(risk) {
   return threshold ? threshold.text : "Conclusion non disponible";
 }
 //* Faire le calcul au clic ou en appuyant sur Entrée
-document.getElementById("generateT21Button").addEventListener("click", function () {
-  const dobInput = document.getElementById("dobInput").value;
-  const nuchalInput = parseFloat(document.getElementById("nuchalInput").value);
+document
+  .getElementById("generateT21Button")
+  .addEventListener("click", function () {
+    const dobInput = document.getElementById("dobInput").value;
+    const nuchalInput = parseFloat(
+      document.getElementById("nuchalInput").value,
+    );
 
-  if (!dobInput || isNaN(nuchalInput)) {
-    alert("Veuillez entrer une date de naissance valide et une clarté nucale.");
-    return;
-  }
+    if (!dobInput || isNaN(nuchalInput)) {
+      alert(
+        "Veuillez entrer une date de naissance valide et une clarté nucale.",
+      );
+      return;
+    }
 
-  // Calcul de l'âge de la patiente
-  const dob = new Date(dobInput);
-  const today = new Date();
-  let age = today.getFullYear() - dob.getFullYear();
-  // Ajustement si l'anniversaire n'est pas encore passé cette année
-  if (
-    today.getMonth() < dob.getMonth() ||
-    (today.getMonth() === dob.getMonth() && today.getDate() < dob.getDate())
-  ) {
-    age--;
-  }
+    // Calcul de l'âge de la patiente
+    const dob = new Date(dobInput);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    // Ajustement si l'anniversaire n'est pas encore passé cette année
+    if (
+      today.getMonth() < dob.getMonth() ||
+      (today.getMonth() === dob.getMonth() && today.getDate() < dob.getDate())
+    ) {
+      age--;
+    }
 
-  // Calcul du risque
-  const { finalRisk } = calculateT21Risk(age, nuchalInput);
+    // Calcul du risque
+    const { finalRisk } = calculateT21Risk(age, nuchalInput);
 
-  // Obtenir l’interprétation à partir du dictionnaire
-  const riskConclusion = interpretT21Risk(finalRisk);
+    // Obtenir l’interprétation à partir du dictionnaire
+    const riskConclusion = interpretT21Risk(finalRisk);
 
-  // Affichage du résultat
-  const t21ResultElement = document.getElementById("t21Result");
+    // Affichage du résultat
+    const t21ResultElement = document.getElementById("t21Result");
 
-  t21ResultElement.innerHTML = `
+    t21ResultElement.innerHTML = `
     <table id="t21Table">
       <thead>
         <tr>
@@ -682,11 +736,11 @@ document.getElementById("generateT21Button").addEventListener("click", function 
       </tbody>
     </table>
 `;
-  t21ResultElement.classList.remove("hidden"); // Affiche le résultat
+    t21ResultElement.classList.remove("hidden"); // Affiche le résultat
 
-  // Affichage du bouton pour fermer ou naviguer
-  showNextElement("generateT21Button");
-});
+    // Affichage du bouton pour fermer ou naviguer
+    showNextElement("generateT21Button");
+  });
 // Cible les éléments input et le bouton
 const dobInput = document.getElementById("dobInput");
 const nuchalInput = document.getElementById("nuchalInput");
