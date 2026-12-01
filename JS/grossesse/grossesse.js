@@ -1,8 +1,3 @@
-//? --> Réinitialiser la page
-const hcgReload = document.getElementById("hcgReload");
-hcgReload.addEventListener("click", reloadPage);
-//? Réinitialiser la page <--
-
 //? --> Générer un taux de βHCG
 const generateHcgButton = document.getElementById("generateHcgButton");
 generateHcgButton.disabled = true;
@@ -313,7 +308,6 @@ function createPregnancyStageField(form, context = "general") {
 document.addEventListener("DOMContentLoaded", () => {
   const hcgContextSelect = document.getElementById("hcgContextSelect");
   const hcgContextForm = document.getElementById("hcgContextForm");
-  let isPregnant = false;
 
   hcgContextSelect.addEventListener("change", (event) => {
     const selectedValue = event.target.value;
@@ -325,59 +319,63 @@ document.addEventListener("DOMContentLoaded", () => {
       existingForm.remove();
     }
 
-    // Si le choix grossesse ou non est laissé au hasard :
-    if (selectedValue === "chance") {
-      // Déterminer aléatoirement si la patiente est enceinte ou non
-      isPregnant = Math.random() < 0.5; // 50% de chance
+    // On efface le résultat précédent pour pouvoir relancer une génération
+    document.getElementById("pregnancyTest").innerHTML = "";
+    document.getElementById("hcgResult").innerHTML = "";
+    hideElements(["hcgClose", "hcgResult"]);
 
-      if (isPregnant) {
-        pregnancyTest.innerHTML = `<p>La patiente est <span class="important">enceinte</span> !<br>Veuillez continuer à remplir le formulaire pour obtenir le taux de βHCG.</p>`;
-        hcgContextSelect.remove();
-      } else {
-        pregnancyTest.innerHTML = `<p>La patiente <span class="important">n'est pas enceinte</span>, rendre le taux <span class="important">< 5 UI/L</span>.</p>`;
-        hcgContextForm.remove();
-        generateHcgButton.remove();
-      }
+    // Le bouton est désactivé par défaut, il se réactive selon le choix fait
+    generateHcgButton.disabled = true;
+    generateHcgButton.classList.add("disabledButton");
+
+    // "Laisser le hasard choisir" : le tirage se fait au clic sur le bouton
+    // (voir l'écouteur "hcgChanceDraw" plus bas)
+    if (selectedValue === "chance") {
+      generateHcgButton.disabled = false;
+      generateHcgButton.classList.remove("disabledButton");
     }
 
+    // "Ne pas être enceinte" : rien n'est envoyé tout de suite,
+    // le résultat s'affiche au clic sur le bouton (voir plus bas)
     if (selectedValue === "notpregnant") {
-      pregnancyTest.innerHTML = `<p>
-            La joueuse ne souhaite pas être enceinte, rendre le taux
-            <span class="important"> < 5 UI/L</span>.
-          </p>`;
-      hcgContextForm.remove();
-      generateHcgButton.remove();
+      generateHcgButton.disabled = false;
+      generateHcgButton.classList.remove("disabledButton");
     }
     // Si "pregnant", "denial" ou "miscarriage" est sélectionné, générer un nouveau formulaire
-    if (
-      selectedValue === "pregnant" ||
-      selectedValue === "denial" ||
-      selectedValue === "miscarriage" ||
-      isPregnant
-    ) {
-      const extraForm = document.createElement("form");
-      extraForm.id = "extraForm";
+    if (["pregnant", "denial", "miscarriage"].includes(selectedValue)) {
+      buildExtraForm(selectedValue);
+    }
+  });
 
-      // Ajouter une question pour "pregnancyStageSelect" uniquement si ce n'est pas une fausse couche
-      if (
-        selectedValue === "denial" ||
-        selectedValue === "pregnant" ||
-        isPregnant
-      ) {
-        addNumberOfBabiesSelector(extraForm);
-        const pregnancyType = isPregnant ? "pregnant" : selectedValue;
-        createPregnancyStageField(extraForm, pregnancyType);
-        addRiskAcceptanceField(extraForm);
-      }
-      // Si "miscarriage" est sélectionné
-      if (selectedValue === "miscarriage") {
-        createMiscarriage(extraForm);
-      }
-      hcgContextForm.insertAdjacentElement("afterend", extraForm);
+  //* Construire le formulaire complémentaire (nombre de bébés, stade...)
+  function buildExtraForm(type) {
+    const extraForm = document.createElement("form");
+    extraForm.id = "extraForm";
 
-      // Le bouton se réactive dès que tous les menus du formulaire sont remplis
-      extraForm.addEventListener("change", updateHcgButtonState);
-      updateHcgButtonState();
+    if (type === "miscarriage") {
+      createMiscarriage(extraForm);
+    } else {
+      addNumberOfBabiesSelector(extraForm);
+      createPregnancyStageField(extraForm, type);
+      addRiskAcceptanceField(extraForm);
+    }
+    hcgContextForm.insertAdjacentElement("afterend", extraForm);
+
+    // Le bouton se réactive dès que tous les menus du formulaire sont remplis
+    extraForm.addEventListener("change", updateHcgButtonState);
+    updateHcgButtonState();
+  }
+
+  //* "Laisser le hasard choisir" : tirage enceinte ou non, au clic sur le bouton
+  document.addEventListener("hcgChanceDraw", () => {
+    const pregnancyTest = document.getElementById("pregnancyTest");
+    const isPregnant = Math.random() < 0.5; // 50% de chance
+
+    if (isPregnant) {
+      pregnancyTest.innerHTML = `<p>La patiente est <span class="important">enceinte</span> !<br>Veuillez continuer à remplir le formulaire pour obtenir le taux de βHCG.</p>`;
+      buildExtraForm("pregnant");
+    } else {
+      pregnancyTest.innerHTML = `<p>La patiente <span class="important">n'est pas enceinte</span>, rendre le taux <span class="important">< 5 UI/L</span>.</p>`;
     }
   });
 
@@ -543,6 +541,26 @@ function determineRiskyCategory() {
 }
 
 generateHcgButton.addEventListener("click", () => {
+  // Cas "Ne pas être enceinte" : on affiche directement le résultat
+  const contextSelect = document.getElementById("hcgContextSelect");
+  if (contextSelect && contextSelect.value === "notpregnant") {
+    document.getElementById("pregnancyTest").innerHTML = `<p>
+            La joueuse ne souhaite pas être enceinte, rendre le taux
+            <span class="important"> < 5 UI/L</span>.
+          </p>`;
+    return;
+  }
+
+  // Cas "Laisser le hasard choisir" : le tirage se fait ici
+  if (
+    contextSelect &&
+    contextSelect.value === "chance" &&
+    !document.getElementById("extraForm")
+  ) {
+    document.dispatchEvent(new Event("hcgChanceDraw"));
+    return;
+  }
+
   const pregnancyStageSelect = document.getElementById("pregnancyStageSelect");
   const selectedPregnancyStage = pregnancyStageSelect
     ? pregnancyStageSelect.value

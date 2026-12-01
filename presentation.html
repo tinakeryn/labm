@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="description" content="Présentation - Laboratoire d'analyses médicales - GTA RP" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://kit.fontawesome.com/173443c88a.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./style/style.css" />
+  <link rel="icon" href="./style/Images/icon.png" />
+  <title>LABM - Présentation</title>
+</head>
+
+<body>
+  <!-- Message affiché uniquement sur petit écran (voir .mobileWarning dans le CSS) -->
+  <div class="mobileWarning" role="alert">
+    <i class="fa-solid fa-desktop"></i>
+    <p>
+      Ce site est prévu pour être utilisé sur un ordinateur.<br />Merci de
+      l'ouvrir depuis un PC.
+    </p>
+  </div>
+  <header>
+    <h1>LABM : Qu'est-ce que c'est ?</h1>
+  </header>
+  <main>
+    <!-- Table des matières -->
+    <nav>
+      <h2>Table des matières</h2>
+      <ul>
+        <li>
+          <a href="index.html"><i class="fa-solid fa-reply"></i> Retour à l'accueil</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-circle-info icone"></i> Présentation :
+          <ul>
+            <li>
+              <a href="#projetSection"><i class="fa-solid fa-caret-right"></i> Le projet</a>
+            </li>
+            <li>
+              <a href="#formulaireSection"><i class="fa-solid fa-caret-right"></i> Le formulaire</a>
+            </li>
+            <li>
+              <a href="#modelesSection"><i class="fa-solid fa-caret-right"></i> Les modèles</a>
+            </li>
+            <li>
+              <a href="#exempleSection"><i class="fa-solid fa-caret-right"></i> Exemple complet</a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="biologie.html"><i class="fa-solid fa-microscope"></i> Biologie générale</a>
+        </li>
+        <li>
+          <a href="grossesse.html"><i class="fa-solid fa-person-pregnant"></i> Grossesse</a>
+        </li>
+        <li>
+          <a href="microbiologie.html"><i class="fa-solid fa-virus-covid"></i> Microbiologie</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- 1. Présentation du projet -->
+    <section class="container presentation" id="projetSection">
+      <h2>Le projet</h2>
+      <div class="presentation__text">
+        <p>
+          <strong>LABM</strong> est un outil conçu pour le roleplay médical
+          (EMS) sur GTA RP. <br />Il permet aux personnes qui incarnent le
+          personnel soignant d'obtenir en quelques clics des résultats
+          d'analyses biologiques fictifs mais cohérents : biologie générale,
+          suivi de grossesse, microbiologie... et bien d'autres !
+          <br />
+        </p>
+        <p>
+          L'idée est de proposer des résultats d'analyses crédibles, apportant
+          du réalisme et du jeu tout en respectant la volonté des joueurs...
+          quelle qu'elle soit.
+        </p>
+        <p>Ainsi, un joueur peut dire à l'EMS :</p>
+        <ul>
+          <li>"Mon personnage est enceinte"</li>
+          <li>"Mon personnage a un cancer"</li>
+          <li>
+            "Mon personnage a mal au ventre et de la fièvre, tu fais ce que tu veux de cette
+            information, je veux qu'il soit malade mais pas qu'il meure"
+          </li>
+        </ul>
+        <p>
+          Prenons le dernier exemple : l'EMS reçoit l'information que le
+          personnage a mal au ventre et de la fièvre et doit décider du diagnostic approprié.
+          Une infection urinaire ? Une appendicite ? Autre chose ? Comment le prouver de manière crédible ?
+          <br />C'est là que <strong>LABM</strong> intervient.
+        </p>
+        <p>Le projet repose sur deux briques complémentaires :</p>
+        <ul>
+          <li>
+            <strong>un site web</strong> qui génère les résultats d'analyses
+            en tenant compte du contexte clinique choisi par les joueurs (habitudes alimentaires, consommation d'alcool,
+            tabac, substances diverses, etc.) et situationnel (blessure avec ou sans hémorragie, visite de routine,
+            etc.).
+          </li>
+          <li>
+            <strong>une chaîne d'automatisation</strong> Google Forms, Google
+            Apps Script, Google Docs et Google Drive, qui produit l'ordonnance
+            et le compte rendu d'analyses de chaque patient.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Le formulaire Google Form et le script Apps Script -->
+    <section class="container presentation" id="formulaireSection">
+      <h2>Le formulaire de prescription</h2>
+      <div class="presentation__text">
+        <p>
+          L'EMS commence par remplir un Google Form à partir des informations dont il dispose. C'est une des étapes-clés
+          où le joueur oriente la situation en choisissant les analyses à prescrire.
+          <br />Les données à saisir sont notamment :
+        </p>
+        <ul>
+          <li>
+            le nom, le prénom et la spécialité du personnage qui incarne le
+            médecin ;
+          </li>
+          <li>
+            le nom, le prénom, le sexe et la date de naissance du personnage "patient" ;
+          </li>
+          <li>
+            l'analyse souhaitée, à choisir dans une liste proposée, par
+            exemple "Bilan général", "Groupe sanguin", "Test de grossesse", "Infection urinaire", etc.
+          </li>
+        </ul>
+        <p>
+          À l'envoi du formulaire, un script Google Apps Script se déclenche
+          automatiquement. Il range les documents dans un dossier Google Drive
+          au nom du patient, génère l'ordonnance en PDF à partir d'un modèle,
+          puis prépare le compte rendu d'analyses en ne gardant que les
+          rubriques prescrites. Celui-ci est également généré à partir d'un modèle, mais au format Google Docs.
+        </p>
+        <p>
+          Les termes du formulaire sont volontairement simplifiés, pour rester
+          accessibles à des joueurs sans connaissances médicales. Les analyses
+          inscrites sur l'ordonnance fictive sont, elles, réalistes :
+        </p>
+      </div>
+      <div class="presentation__table">
+        <table>
+          <thead>
+            <tr>
+              <th>Choix dans le formulaire</th>
+              <th>Analyses prescrites sur l'ordonnance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tdTitle">Bilan général</td>
+              <td>
+                NFS, VS, CRP, ionogramme sanguin, glycémie à jeun, EAL,
+                créatinine, bilan hépatique, folates, vitamine B12, vitamine
+                D, HbA1C
+              </td>
+            </tr>
+            <tr>
+              <td class="tdTitle">Groupe sanguin</td>
+              <td>Groupe Rhésus</td>
+            </tr>
+            <tr>
+              <td class="tdTitle">Test de grossesse</td>
+              <td>Dosage de la βHCG</td>
+            </tr>
+            <tr>
+              <td class="tdTitle">Infection urinaire</td>
+              <td>ECBU et antibiogramme si nécessaire</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- 3. Les modèles Google Docs -->
+    <section class="container presentation" id="modelesSection">
+      <h2>Les modèles</h2>
+      <div class="presentation__text">
+        <p>
+          Les documents sont créés à partir de modèles Google Docs, tels que les deux présentés ci-dessous.
+          <br />Les balises comme <span class="code">{{doctorName}}</span> ou
+          <span class="code">{{analysis}}</span> sont remplacées par les réponses du
+          formulaire.
+        </p>
+      </div>
+      <div class="presentation__docs">
+        <article class="presentation__doc">
+          <h3>Modèle d'ordonnance</h3>
+          <figure>
+            <a href="presentation/pdf/modele-ordonnance.pdf" target="_blank" class="openModal">
+              <img src="presentation/images/apercu-modele-ordonnance.jpg" alt="Aperçu du modèle d'ordonnance" />
+            </a>
+            <figcaption>1 page, avec les balises à remplacer <br />(cliquez pour agrandir)</figcaption>
+          </figure>
+        </article>
+        <article class="presentation__doc">
+          <h3>Modèle de compte rendu</h3>
+          <figure>
+            <a href="presentation/pdf/modele-compte-rendu.pdf" target="_blank" class="openModal">
+              <img src="presentation/images/apercu-modele-compte-rendu.jpg"
+                alt="Aperçu du modèle de compte rendu d'analyses" />
+            </a>
+            <figcaption>8 pages contenant toutes les rubriques possibles. Le script retire
+              celles qui ne figurent pas sur l'ordonnance <br />(cliquez pour agrandir)</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+    <!-- 4. Exemple complet avec une patiente fictive -->
+    <section class="container presentation" id="exempleSection">
+      <h2>Exemple complet : Mme Anne ONYME</h2>
+      <div class="presentation__text">
+        <h3>Contexte</h3>
+        <p>
+          Une joueuse, Mme Anne ONYME, se présente aux urgences de l'hôpital et
+          est reçue par le personnage du Dr Anne KITRY.</p>
+        <p><span class="important">En jeu</span>, Mme Onyme se plaint de douleurs au ventre et de température
+          élevée.
+          <br> <span class="important">En aparté</span>, la joueuse Onyme signale à la joueuse Kitry
+          qu'elle veut que son personnage
+          soit malade mais sans gravité et laisse libre choix à l'EMS
+          du diagnostic.
+        </p>
+        <h3>Prescription d'analyses</h3>
+        <p>La joueuse Kitry décide que Mme Onyme a une infection urinaire sévère mais que, par souci de cohérence RP,
+          elle va "balayer large".
+          <br />Elle remplit donc le formulaire <span class="highlight">(Figure 1)</span> et choisit les
+          analyses suivantes : "Bilan général", "Bilan IST", "Test de
+          grossesse" et "Infection urinaire" dans les analyses à effectuer.
+          <br />Le script génère l'ordonnance <span class="highlight">(Figure 2)</span>, puis un compte rendu réduit aux
+          rubriques correspondantes aux
+          analyses sélectionnées <span class="highlight">(Figure 3)</span>.
+        </p>
+      </div>
+      <div class="presentation__docs">
+        <article class="presentation__doc">
+          <h3>Formulaire</h3>
+          <figure>
+            <a href="presentation/images/capture-formulaire.jpg" target="_blank" class="openModal">
+              <img src="presentation/images/capture-formulaire.jpg"
+                alt="Capture du formulaire : Bilan général, Bilan IST, Test de grossesse et Infection urinaire sont cochés" />
+            </a>
+            <figcaption>Figure 1 : analyses cochées dans le formulaire <br />(cliquez pour agrandir)</figcaption>
+          </figure>
+        </article>
+        <div class="presentation__table">
+          <table>
+            <thead>
+              <tr>
+                <th>Choix dans le formulaire</th>
+                <th>Analyses prescrites sur l'ordonnance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tdTitle">Bilan général</td>
+                <td>
+                  NFS, VS, CRP, ionogramme sanguin, glycémie à jeun, EAL,
+                  créatinine, bilan hépatique, folates, vitamine B12, vitamine
+                  D, HbA1C
+                </td>
+              </tr>
+              <tr>
+                <td class="tdTitle">Bilan IST</td>
+                <td>
+                  Sérologies HIV, HCV, HBV, Syphilis ; Chlamydia et gonocoque
+                  urinaires ou en auto-prélèvement vaginal
+                </td>
+              </tr>
+              <tr>
+                <td class="tdTitle">Test de grossesse</td>
+                <td>Dosage de la βHCG</td>
+              </tr>
+              <tr>
+                <td class="tdTitle">Infection urinaire</td>
+                <td>ECBU et antibiogramme si nécessaire</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="presentation__docs">
+        <article class="presentation__doc">
+          <h3>Ordonnance</h3>
+          <figure>
+            <a href="presentation/pdf/ordonnance-onyme-anne.pdf" target="_blank" class="openModal">
+              <img src="presentation/images/apercu-ordonnance-onyme-anne.jpg"
+                alt="Aperçu de l'ordonnance de la patiente fictive Anne ONYME" />
+            </a>
+            <figcaption>Figure 2 : ordonnance générée par le script <br />(cliquez pour agrandir)</figcaption>
+          </figure>
+        </article>
+        <article class="presentation__doc">
+          <h3>Compte rendu à remplir</h3>
+          <figure>
+            <a href="presentation/pdf/compte-rendu-onyme-anne-avant.pdf" target="_blank" class="openModal">
+              <img src="presentation/images/apercu-compte-rendu-onyme-anne-avant.jpg"
+                alt="Aperçu du compte rendu vierge de la patiente fictive Anne ONYME" />
+            </a>
+            <figcaption>Figure 3 : compte rendu généré par le script, avant remplissage <br />(cliquez pour agrandir)
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="presentation__text">
+        <h3>Réalisation des analyses</h3>
+        <p><span class="important">En jeu</span>, les joueuses Kitry et Onyme jouent la scène de la rédaction de
+          l'ordonnance, de la prise de sang, du recueil d'urines et de l'auto-prélèvement vaginal.
+          <br>Une fois les échantillons prélevés, la joueuse Kitry signale à la joueuse Onyme que les échantillons vont
+          être analysés et qu'elle sera prévenue
+          dès les résultats disponibles.
+          <br /><span class="important">HRP</span>, la joueuse Kitry se rend sur le site pour
+          générer les résultats de chaque analyse prescrite <span class="highlight">(Figure 4)</span>, par exemple sur
+          la page "Biologie générale" pour la NFS.
+        </p>
+      </div>
+      <div class="presentation__docs presentation__docs--un">
+        <article class="presentation__doc">
+          <h3>Résultats générés sur le site</h3>
+          <figure>
+            <a href="presentation/pdf/resultats-site-onyme-anne.pdf" target="_blank" class="openModal">
+              <img src="presentation/images/apercu-resultats-site-onyme-anne.jpg"
+                alt="Aperçu des captures du site : résultats générés pour chaque analyse prescrite" />
+            </a>
+            <figcaption>Figure 4 : résultats générés sur le site pour chaque analyse (9 pages) <br />(cliquez pour
+              agrandir)</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="presentation__text">
+        <h3>Rendu des résultats</h3>
+        <p>Enfin, la joueuse Kitry complète le compte rendu avec tous les résultats
+          <span class="highlight">(Figure 5)</span>,
+          avant de pouvoir contacter la joueuse Onyme pour la prévenir que les
+          résultats sont disponibles.
+          <br />Il suffira alors de jouer la scène du rendu des résultats (avec envoi du compte rendu en jeu si un
+          script
+          le permet, sinon en message privé Discord) et de la prescription d'un antibiotique auquel le germe
+          identifié est sensible,
+          pourquoi pas, programmer un contrôle quelques jours plus tard pour vérifier que
+          l'infection est traitée ?
+        </p>
+      </div>
+      <div class="presentation__docs presentation__docs--un">
+        <article class="presentation__doc">
+          <h3>Compte rendu complété</h3>
+          <figure>
+            <a href="presentation/pdf/compte-rendu-onyme-anne-apres.pdf" target="_blank" class="openModal">
+              <img src="presentation/images/apercu-compte-rendu-onyme-anne-apres.jpg"
+                alt="Aperçu du compte rendu complété de la patiente fictive Anne ONYME" />
+            </a>
+            <figcaption>Figure 5 : compte rendu après remplissage <br />(cliquez pour agrandir)</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="presentation__text">
+        <p>
+          <span class="important">NB :</span> Toutes les personnes et données présentées sont <span
+            class="highlight">fictives</span> et ont été
+          créées dans le cadre du roleplay sur GTA.
+        </p>
+      </div>
+    </section>
+  </main>
+  <!-- Fenêtre modale : affiche la capture ou le PDF par-dessus la page (voir JS/presentation/presentation.js) -->
+  <dialog id="documentModal" class="modal">
+    <i id="modalClose" class="fa-solid fa-xmark" title="Fermer"></i>
+    <div id="modalContent" class="modal__content"></div>
+  </dialog>
+  <footer><i id="arrowUp" class="fa-solid fa-arrow-up"></i></footer>
+  <script src="./JS/index.js"></script>
+  <script src="./JS/presentation/presentation.js"></script>
+</body>
+
+</html>

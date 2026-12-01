@@ -1,125 +1,40 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="description"
-      content="Laboratoire d'analyses médicales - GTA RP"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script
-      src="https://kit.fontawesome.com/173443c88a.js"
-      crossorigin="anonymous"
-    ></script>
-    <link rel="stylesheet" href="./style/style.css" />
-    <link rel="icon" href="./style/Images/icon.png" />
-    <title>LABM - GTA RP</title>
-  </head>
-  <body>
-    <!-- Message affiché uniquement sur petit écran (voir .mobileWarning dans le CSS) -->
-    <div class="mobileWarning" role="alert">
-      <i class="fa-solid fa-desktop"></i>
-      <p>
-        Ce site est prévu pour être utilisé sur un ordinateur.<br />Merci de
-        l'ouvrir depuis un PC.
-      </p>
-    </div>
-    <header>
-      <h1>Biologie générale</h1>
-    </header>
-    <main>
-      <nav>
-        <h2>Table des matières</h2>
-        <ul>
-          <li>
-            <a href="index.html"
-              ><i class="fa-solid fa-reply"></i> Retour à l'accueil</a
-            >
-          </li>
-          <li>
-            <i class="fa-solid fa-microscope icone"></i> Biologie générale :
-            <ul>
-              <li>
-                <a href="#nfsSection"
-                  ><i class="fa-solid fa-caret-right"></i> NFS</a
-                >
-              </li>
-              <li>
-                <a href="#vsSection"
-                  ><i class="fa-solid fa-caret-right"></i> VS</a
-                >
-              </li>
-              <li>
-                <a href="#bloodTypeSection"
-                  ><i class="fa-solid fa-caret-right"></i> Groupe sanguin</a
-                >
-              </li>
-              <li>
-                <a href="#coagSection"
-                  ><i class="fa-solid fa-caret-right"></i> TP/INR et TCA</a
-                >
-              </li>
-              <li>
-                <a href="#ddimSection"
-                  ><i class="fa-solid fa-caret-right"></i> D-Dimères</a
-                >
-              </li>
-              <li>
-                <a href="#sugarSection"
-                  ><i class="fa-solid fa-caret-right"></i> Glycémie et HbA1c</a
-                >
-              </li>
-              <li>
-                <a href="#ealSection"
-                  ><i class="fa-solid fa-caret-right"></i> Bilan lipidique</a
-                >
-              </li>
-              <li>
-                <a href="#kidneySection"
-                  ><i class="fa-solid fa-caret-right"></i> Rein</a
-                >
-              </li>
-              <li>
-                <a href="#liverSection"
-                  ><i class="fa-solid fa-caret-right"></i> Foie</a
-                >
-              </li>
-              <li>
-                <a href="#urineSection"
-                  ><i class="fa-solid fa-caret-right"></i> Urines</a
-                >
-              </li>
-              <li>
-                <a href="#tropoSection"
-                  ><i class="fa-solid fa-caret-right"></i> Troponine</a
-                >
-              </li>
-              <li>
-                <a href="#vitaminsSection"
-                  ><i class="fa-solid fa-caret-right"></i> Vitamines</a
-                >
-              </li>
-            </ul>
-          </li>
-          <li>
-            <a href="grossesse.html"
-              ><i class="fa-solid fa-person-pregnant"></i> Grossesse</a
-            >
-          </li>
-          <li>
-            <a href="microbiologie.html"
-              ><i class="fa-solid fa-virus-covid"></i> Microbiologie</a
-            >
-          </li>
-        </ul>
-      </nav>
-      <!-- <nav>
-        <h2>Table des matières</h2>
-        <ul>
-          <li>
-            <a href="index.html"><i class="fa-solid fa-reply"></i> Retour à l'accueil</a>
-          </li>
-          <li><i class="fa-solid fa-microscope icone"></i> Biologie générale :</li>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="description" content="Laboratoire d'analyses médicales - GTA RP" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://kit.fontawesome.com/173443c88a.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./style/style.css" />
+  <link rel="icon" href="./style/Images/icon.png" />
+  <title>LABM - Biologie générale</title>
+</head>
+
+<body>
+  <!-- Message affiché uniquement sur petit écran (voir .mobileWarning dans le CSS) -->
+  <div class="mobileWarning" role="alert">
+    <i class="fa-solid fa-desktop"></i>
+    <p>
+      Ce site est prévu pour être utilisé sur un ordinateur.<br />Merci de
+      l'ouvrir depuis un PC.
+    </p>
+  </div>
+  <header>
+    <h1>Biologie générale</h1>
+  </header>
+  <main>
+    <nav>
+      <h2>Table des matières</h2>
+      <ul>
+        <li>
+          <a href="index.html"><i class="fa-solid fa-reply"></i> Retour à l'accueil</a>
+        </li>
+        <li>
+          <a href="presentation.html"><i class="fa-solid fa-circle-info"></i> Présentation de LABM</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-microscope icone"></i> Biologie générale :
           <ul>
             <li>
               <a href="#nfsSection"><i class="fa-solid fa-caret-right"></i> NFS</a>
@@ -131,10 +46,13 @@
               <a href="#bloodTypeSection"><i class="fa-solid fa-caret-right"></i> Groupe sanguin</a>
             </li>
             <li>
-              <a href="#coagSection"><i class="fa-solid fa-caret-right"></i> Coagulation</a>
+              <a href="#coagSection"><i class="fa-solid fa-caret-right"></i> TP/INR et TCA</a>
             </li>
             <li>
-              <a href="#sugarSection"><i class="fa-solid fa-caret-right"></i>Glycémie et HbA1c</a>
+              <a href="#ddimSection"><i class="fa-solid fa-caret-right"></i> D-Dimères</a>
+            </li>
+            <li>
+              <a href="#sugarSection"><i class="fa-solid fa-caret-right"></i> Glycémie et HbA1c</a>
             </li>
             <li>
               <a href="#ealSection"><i class="fa-solid fa-caret-right"></i> Bilan lipidique</a>
@@ -146,831 +64,610 @@
               <a href="#liverSection"><i class="fa-solid fa-caret-right"></i> Foie</a>
             </li>
             <li>
-              <a href="#allergySection"><i class="fa-solid fa-caret-right"></i> Allergies</a>
+              <a href="#urineSection"><i class="fa-solid fa-caret-right"></i> Urines</a>
             </li>
             <li>
-              <a href="#otherSection"><i class="fa-solid fa-caret-right"></i> Divers</a>
+              <a href="#tropoSection"><i class="fa-solid fa-caret-right"></i> Troponine</a>
+            </li>
+            <li>
+              <a href="#vitaminsSection"><i class="fa-solid fa-caret-right"></i> Vitamines</a>
             </li>
           </ul>
-          <li>
-            <a href="/grossesse.html"><i class="fa-solid fa-person-pregnant"></i> Grossesse</a>
-          </li>
-          <li>
-            <a href="/microbiologie.html"><i class="fa-solid fa-virus-covid"></i> Microbiologie</a>
-          </li>
-        </ul>
-      </nav> -->
-      <section class="container" id="nfsSection">
-        <h2>Générer une NFS</h2>
-        <form id="nfsContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte</legend>
-            <select id="nfsContextSelect" name="nfsContext">
-              <option value="Normal">Normal</option>
-              <option value="Grossesse">Grossesse</option>
-              <option value="Chimio">Chimio</option>
-              <option value="Infection">Infection</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label>
-              <input type="checkbox" name="nfsBleeding" value="oui" />Ulcère à
-              l'estomac qui saigne</label
-            >
-            <label>
-              <input type="checkbox" name="nfsInjury" value="oui" />Blessure
-              (arme blanche ou à feu)</label
-            >
-            <label>
-              <input
-                type="checkbox"
-                name="nfsLeukemia"
-                value="oui"
-              />Leucémie</label
-            >
-            <label>
-              <input type="checkbox" name="nfsLiver" value="oui" />Trouble
-              hépatique</label
-            >
-            <label>
-              <input type="checkbox" name="nfsInsuf" value="oui" />Insuffisance
-              rénale</label
-            >
-            <label>
-              <input type="checkbox" name="nfsInfarct" value="oui" />Crise
-              cardiaque</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs de consommation</legend>
-            <label>
-              <input type="checkbox" name="nfsAlcohol" value="oui" />Consomme de
-              l'alcool
-            </label>
-            <label>
-              <input type="checkbox" name="nfsTobacco" value="oui" />Fume du
-              tabac
-            </label>
-            <label>
-              <input type="checkbox" name="nfsSoftDrugs" value="oui" />Consomme
-              drogue(s) douce(s)
-            </label>
-            <label>
-              <input type="checkbox" name="nfsHardDrugs" value="oui" />Consomme
-              drogue(s) dure(s)</label
-            >
-          </fieldset>
-        </form>
-        <button id="generateNfsButton">Générer une NFS</button>
-        <i id="nfsClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="nfsResult"></div>
-      </section>
-      <section class="container" id="vsSection">
-        <h2>Générer une VS</h2>
-        <form id="vsContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte</legend>
-            <select id="vsContextSelect" name="vsContext">
-              <option value="Normal">Normal</option>
-              <option value="Grossesse">Grossesse</option>
-              <option value="Chimio">Chimio</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label>
-              <input type="checkbox" name="vsInfection" value="oui" />Infection
-              diverse</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                name="vsBleeding"
-                value="oui"
-              />Saignement</label
-            >
-            <label>
-              <input type="checkbox" name="vsLiver" value="oui" />Trouble
-              hépatique</label
-            >
-            <label>
-              <input type="checkbox" name="vsKidney" value="oui" />Insuffisance
-              rénale</label
-            >
-            <label>
-              <input type="checkbox" name="vsGesta" value="oui" />Diabète
-              gestationnel non traité</label
-            >
-            <label>
-              <input type="checkbox" name="vsTreated" value="oui" />Diabète
-              traité</label
-            >
-            <label>
-              <input type="checkbox" name="vsUntreated" value="oui" />Diabète
-              non ou mal traité</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                name="vsCancer"
-                value="oui"
-              />Cancer</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs de consommation</legend>
-            <label>
-              <input type="checkbox" name="vsAlcohol" value="oui" />Consomme de
-              l'alcool
-            </label>
-            <label>
-              <input type="checkbox" name="vsTobacco" value="oui" />Fume du
-              tabac
-            </label>
-            <label>
-              <input type="checkbox" name="vsSoftDrugs" value="oui" />Consomme
-              drogue(s) douce(s)
-            </label>
-            <label>
-              <input type="checkbox" name="vsHardDrugs" value="oui" />Consomme
-              drogue(s) dure(s)</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs liés au style de vie</legend>
-            <label
-              ><input type="checkbox" name="vsFood" value="oui" />Mauvaise
-              alimentation</label
-            >
-            <label>
-              <input type="checkbox" name="vsSport" value="oui" />Activité
-              physique régulière
-            </label>
-            <label
-              ><input
-                type="checkbox"
-                name="vsSedentary"
-                value="oui"
-              />Sédentarité</label
-            >
-          </fieldset>
-        </form>
-        <button id="generateVSButton">Générer une VS</button>
-        <i id="vsClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="vsResult"></div>
-      </section>
-      <section class="container" id="bloodTypeSection">
-        <h2>Générer un groupe sanguin</h2>
-        <p>Appuyez sur le bouton pour obtenir un groupe sanguin aléatoire :</p>
-        <button id="generateBloodTypeButton">
-          Générer un groupe aléatoire
-        </button>
-        <i id="bloodTypeClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="bloodTypeResult"></div>
-      </section>
-      <section class="container" id="coagSection">
-        <h2>Générer TP/INR et TCA</h2>
-        <form id="coagContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte</legend>
-            <select id="coagContextSelect" name="coagContext">
-              <option value="Normal">Normal</option>
-              <option value="Grossesse">Grossesse</option>
-              <option value="Chimio">Chimio</option>
-              <option value="Infection">Infection</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label>
-              <input type="checkbox" name="coagAVK" value="oui" />Traitement par
-              anticoagulant</label
-            >
-            <label>
-              <input type="checkbox" name="coagInjury" value="oui" />Blessure
-              (arme blanche ou à feu)</label
-            >
-            <label>
-              <input type="checkbox" name="coagLiver" value="oui" />Trouble
-              hépatique</label
-            >
-            <label>
-              <input type="checkbox" name="coagInsuf" value="oui" />Insuffisance
-              rénale</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs de consommation</legend>
-            <label>
-              <input type="checkbox" name="coagAlcohol" value="oui" />Consomme
-              de l'alcool
-            </label>
-            <label>
-              <input type="checkbox" name="coagTobacco" value="oui" />Fume du
-              tabac
-            </label>
-            <label>
-              <input type="checkbox" name="coagSoftDrugs" value="oui" />Consomme
-              drogue(s) douce(s)</label
-            >
-            <label>
-              <input type="checkbox" name="coagHardDrugs" value="oui" />Consomme
-              drogue(s) dure(s)</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs liés au style de vie</legend>
-            <label
-              ><input type="checkbox" name="coagFood" value="oui" />Mauvaise
-              alimentation</label
-            >
-            <label>
-              <input type="checkbox" name="coagSport" value="oui" />Activité
-              physique régulière
-            </label>
-            <label
-              ><input
-                type="checkbox"
-                name="coagSedentary"
-                value="oui"
-              />Sédentarité</label
-            >
-          </fieldset>
-        </form>
-        <button id="generateCoagButton">Générer TP/INR et TCA</button>
-        <i id="coagClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="coagResult"></div>
-      </section>
-      <section class="container" id="ddimSection">
-        <h2>Générer D-Dimères</h2>
-        <form id="ddimContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte :</legend>
-            <select id="ddimContextSelect" name="ddimContext">
-              <option value="Normal">Normal</option>
-              <option value="Grossesse">Grossesse</option>
-              <option value="Chimio">Chimio</option>
-              <option value="Saignement">Saignement</option>
-              <option value="Infection">Infection</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label>
-              <input
-                type="checkbox"
-                name="ddimThrombosis"
-                value="oui"
-              />Phlébite ou embolie pulmonaire</label
-            >
-            <label>
-              <input type="checkbox" name="ddimStroke" value="oui" />AVC</label
-            >
-            <label>
-              <input type="checkbox" name="ddimInjury" value="oui" />Blessure au
-              thorax (arme blanche ou à feu)</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs de consommation</legend>
-            <label>
-              <input type="checkbox" name="ddimAlcohol" value="oui" />Consomme
-              de l'alcool
-            </label>
-            <label>
-              <input type="checkbox" name="ddimTobacco" value="oui" />Fume du
-              tabac
-            </label>
-            <label>
-              <input type="checkbox" name="ddimSoftDrugs" value="oui" />Consomme
-              drogue(s) douce(s)
-            </label>
-            <label>
-              <input type="checkbox" name="ddimHardDrugs" value="oui" />Consomme
-              drogue(s) dure(s)</label
-            >
-          </fieldset>
-        </form>
-        <button id="generateDDimButton">Générer des D-Dimères</button>
-        <i id="ddimClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="ddimResult"></div>
-      </section>
-      <section class="container" id="sugarSection">
-        <h2>Glycémie et HbA1C (diabète etc)</h2>
-        <form id="sugarContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte</legend>
-            <select id="sugarContextSelect" name="sugarContext">
-              <option value="Normal">Normal</option>
-              <option value="Chimio">Chimio</option>
-              <option value="Infection">Infection</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label>
-              <input type="checkbox" name="sugarGesta" value="oui" />Diabète
-              gestationnel non traité</label
-            >
-            <label>
-              <input type="checkbox" name="sugarTreated" value="oui" />Diabète
-              traité</label
-            >
-            <label>
-              <input type="checkbox" name="sugarUntreated" value="oui" />Diabète
-              non ou mal traité</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs de consommation</legend>
-            <label>
-              <input type="checkbox" name="sugarAlcohol" value="oui" />Consomme
-              de l'alcool
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="sugarHardDrugs"
-                value="oui"
-              />Consomme drogue(s) dure(s)</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs liés au style de vie</legend>
-            <label
-              ><input type="checkbox" name="sugarFood" value="oui" />Mauvaise
-              alimentation</label
-            >
-            <label>
-              <input type="checkbox" name="sugarSport" value="oui" />Activité
-              physique régulière
-            </label>
-            <label
-              ><input
-                type="checkbox"
-                name="sugarSedentary"
-                value="oui"
-              />Sédentarité</label
-            >
-          </fieldset>
-        </form>
-        <button id="generateSugarButton">Générer Glycémie et HbA1c</button>
-        <i id="sugarClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="sugarResult"></div>
-      </section>
-      <section class="container" id="ealSection">
-        <h2>Bilan lipidique</h2>
-        <form id="ealContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte :</legend>
-            <select id="ealContextSelect" name="ealContext">
-              <option value="Normal">Normal</option>
-              <option value="Grossesse">Grossesse</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label>
-              <input type="checkbox" name="ealSugar" value="oui" />Diabète non
-              ou mal traité
-            </label>
-            <label>
-              <input type="checkbox" name="ealTreated" value="oui" />Traitement
-              pour le cholestérol
-            </label>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs de consommation</legend>
-            <label>
-              <input type="checkbox" name="ealAlcohol" value="oui" />Consomme de
-              l'alcool
-            </label>
-            <label
-              ><input type="checkbox" name="ealTobacco" value="oui" />Fume du
-              tabac
-            </label>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs liés au style de vie</legend>
-            <label
-              ><input type="checkbox" name="ealFood" value="oui" />Mauvaise
-              alimentation</label
-            >
-            <label>
-              <input type="checkbox" name="ealSport" value="oui" />Activité
-              physique régulière
-            </label>
-            <label
-              ><input
-                type="checkbox"
-                name="ealSedentary"
-                value="oui"
-              />Sédentarité</label
-            >
-          </fieldset>
-        </form>
-        <button id="generateEALButton">Générer un bilan lipidique</button>
-        <i id="ealClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="ealResult"></div>
-      </section>
-      <section class="container" id="kidneySection">
-        <h2>Générer un bilan rénal</h2>
-        <form id="kidneyContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte</legend>
-            <select id="kidneyContextSelect" name="kidneyContext">
-              <option value="Normal">Normal</option>
-              <option value="Insuffisance Rénale">Insuffisance rénale</option>
-              <option value="Grossesse">Grossesse</option>
-              <option value="Chimio">Chimio</option>
-              <option value="Saignement">Saignement</option>
-              <option value="Infection">Infection</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label>
-              <input type="checkbox" name="kidneyGesta" value="oui" />Diabète
-              gestationnel non traité</label
-            >
-            <label>
-              <input type="checkbox" name="kidneyTreated" value="oui" />Diabète
-              traité</label
-            >
-            <label>
-              <input
-                type="checkbox"
-                name="kidneyUntreated"
-                value="oui"
-              />Diabète non ou mal traité</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs de consommation</legend>
-            <label>
-              <input type="checkbox" name="kidneyAlcohol" value="oui" />Consomme
-              de l'alcool
-            </label>
-            <label>
-              <input type="checkbox" name="kidneyTobacco" value="oui" />Fume du
-              tabac
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="kidneySoftDrugs"
-                value="oui"
-              />Consomme drogue(s) douce(s)
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="kidneyHardDrugs"
-                value="oui"
-              />Consomme drogue(s) dure(s)</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs liés au style de vie</legend>
-            <label
-              ><input type="checkbox" name="kidneyFood" value="oui" />Mauvaise
-              alimentation</label
-            >
-            <label>
-              <input type="checkbox" name="kidneySport" value="oui" />Activité
-              physique régulière
-            </label>
-            <label
-              ><input
-                type="checkbox"
-                name="kidneySedentary"
-                value="oui"
-              />Sédentarité</label
-            >
-          </fieldset>
-        </form>
-        <button id="generateKidneyButton">Générer un bilan rénal</button>
-        <i id="kidneyClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="kidneyResult"></div>
-      </section>
-      <section class="container" id="liverSection">
-        <h2>Générer un bilan hépatique</h2>
-        <form id="liverContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte</legend>
-            <select id="liverContextSelect" name="liverContext">
-              <option value="Normal">Normal</option>
-              <option value="Grossesse">Grossesse</option>
-              <option value="Chimio">Chimio</option>
-              <option value="Infection">Infection</option>
-              <option value="Hépatite">Hépatite virale</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label>
-              <input type="checkbox" name="liverGesta" value="oui" />Diabète
-              gestationnel non traité</label
-            >
-            <!-- <label>
+        </li>
+        <li>
+          <a href="grossesse.html"><i class="fa-solid fa-person-pregnant"></i> Grossesse</a>
+        </li>
+        <li>
+          <a href="microbiologie.html"><i class="fa-solid fa-virus-covid"></i> Microbiologie</a>
+        </li>
+      </ul>
+    </nav>
+    <section class="container" id="nfsSection">
+      <h2>Générer une NFS</h2>
+      <form id="nfsContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte</legend>
+          <select id="nfsContextSelect" name="nfsContext">
+            <option value="Normal">Normal</option>
+            <option value="Grossesse">Grossesse</option>
+            <option value="Chimio">Chimio</option>
+            <option value="Infection">Infection</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label>
+            <input type="checkbox" name="nfsBleeding" value="oui" />Ulcère à
+            l'estomac qui saigne</label>
+          <label>
+            <input type="checkbox" name="nfsInjury" value="oui" />Blessure
+            (arme blanche ou à feu)</label>
+          <label>
+            <input type="checkbox" name="nfsLeukemia" value="oui" />Leucémie</label>
+          <label>
+            <input type="checkbox" name="nfsLiver" value="oui" />Trouble
+            hépatique</label>
+          <label>
+            <input type="checkbox" name="nfsInsuf" value="oui" />Insuffisance
+            rénale</label>
+          <label>
+            <input type="checkbox" name="nfsInfarct" value="oui" />Crise
+            cardiaque</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs de consommation</legend>
+          <label>
+            <input type="checkbox" name="nfsAlcohol" value="oui" />Consomme de
+            l'alcool
+          </label>
+          <label>
+            <input type="checkbox" name="nfsTobacco" value="oui" />Fume du
+            tabac
+          </label>
+          <label>
+            <input type="checkbox" name="nfsSoftDrugs" value="oui" />Consomme
+            drogue(s) douce(s)
+          </label>
+          <label>
+            <input type="checkbox" name="nfsHardDrugs" value="oui" />Consomme
+            drogue(s) dure(s)</label>
+        </fieldset>
+      </form>
+      <button id="generateNfsButton">Générer une NFS</button>
+      <i id="nfsClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="nfsResult"></div>
+    </section>
+    <section class="container" id="vsSection">
+      <h2>Générer une VS</h2>
+      <form id="vsContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte</legend>
+          <select id="vsContextSelect" name="vsContext">
+            <option value="Normal">Normal</option>
+            <option value="Grossesse">Grossesse</option>
+            <option value="Chimio">Chimio</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label>
+            <input type="checkbox" name="vsInfection" value="oui" />Infection
+            diverse</label>
+          <label><input type="checkbox" name="vsBleeding" value="oui" />Saignement</label>
+          <label>
+            <input type="checkbox" name="vsLiver" value="oui" />Trouble
+            hépatique</label>
+          <label>
+            <input type="checkbox" name="vsKidney" value="oui" />Insuffisance
+            rénale</label>
+          <label>
+            <input type="checkbox" name="vsGesta" value="oui" />Diabète
+            gestationnel non traité</label>
+          <label>
+            <input type="checkbox" name="vsTreated" value="oui" />Diabète
+            traité</label>
+          <label>
+            <input type="checkbox" name="vsUntreated" value="oui" />Diabète
+            non ou mal traité</label>
+          <label><input type="checkbox" name="vsCancer" value="oui" />Cancer</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs de consommation</legend>
+          <label>
+            <input type="checkbox" name="vsAlcohol" value="oui" />Consomme de
+            l'alcool
+          </label>
+          <label>
+            <input type="checkbox" name="vsTobacco" value="oui" />Fume du
+            tabac
+          </label>
+          <label>
+            <input type="checkbox" name="vsSoftDrugs" value="oui" />Consomme
+            drogue(s) douce(s)
+          </label>
+          <label>
+            <input type="checkbox" name="vsHardDrugs" value="oui" />Consomme
+            drogue(s) dure(s)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs liés au style de vie</legend>
+          <label><input type="checkbox" name="vsFood" value="oui" />Mauvaise
+            alimentation</label>
+          <label>
+            <input type="checkbox" name="vsSport" value="oui" />Activité
+            physique régulière
+          </label>
+          <label><input type="checkbox" name="vsSedentary" value="oui" />Sédentarité</label>
+        </fieldset>
+      </form>
+      <button id="generateVSButton">Générer une VS</button>
+      <i id="vsClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="vsResult"></div>
+    </section>
+    <section class="container" id="bloodTypeSection">
+      <h2>Générer un groupe sanguin</h2>
+      <p>Appuyez sur le bouton pour obtenir un groupe sanguin aléatoire :</p>
+      <button id="generateBloodTypeButton">
+        Générer un groupe aléatoire
+      </button>
+      <i id="bloodTypeClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="bloodTypeResult"></div>
+    </section>
+    <section class="container" id="coagSection">
+      <h2>Générer TP/INR et TCA</h2>
+      <form id="coagContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte</legend>
+          <select id="coagContextSelect" name="coagContext">
+            <option value="Normal">Normal</option>
+            <option value="Grossesse">Grossesse</option>
+            <option value="Chimio">Chimio</option>
+            <option value="Infection">Infection</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label>
+            <input type="checkbox" name="coagAVK" value="oui" />Traitement par
+            anticoagulant</label>
+          <label>
+            <input type="checkbox" name="coagInjury" value="oui" />Blessure
+            (arme blanche ou à feu)</label>
+          <label>
+            <input type="checkbox" name="coagLiver" value="oui" />Trouble
+            hépatique</label>
+          <label>
+            <input type="checkbox" name="coagInsuf" value="oui" />Insuffisance
+            rénale</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs de consommation</legend>
+          <label>
+            <input type="checkbox" name="coagAlcohol" value="oui" />Consomme
+            de l'alcool
+          </label>
+          <label>
+            <input type="checkbox" name="coagTobacco" value="oui" />Fume du
+            tabac
+          </label>
+          <label>
+            <input type="checkbox" name="coagSoftDrugs" value="oui" />Consomme
+            drogue(s) douce(s)</label>
+          <label>
+            <input type="checkbox" name="coagHardDrugs" value="oui" />Consomme
+            drogue(s) dure(s)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs liés au style de vie</legend>
+          <label><input type="checkbox" name="coagFood" value="oui" />Mauvaise
+            alimentation</label>
+          <label>
+            <input type="checkbox" name="coagSport" value="oui" />Activité
+            physique régulière
+          </label>
+          <label><input type="checkbox" name="coagSedentary" value="oui" />Sédentarité</label>
+        </fieldset>
+      </form>
+      <button id="generateCoagButton">Générer TP/INR et TCA</button>
+      <i id="coagClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="coagResult"></div>
+    </section>
+    <section class="container" id="ddimSection">
+      <h2>Générer D-Dimères</h2>
+      <form id="ddimContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte :</legend>
+          <select id="ddimContextSelect" name="ddimContext">
+            <option value="Normal">Normal</option>
+            <option value="Grossesse">Grossesse</option>
+            <option value="Chimio">Chimio</option>
+            <option value="Saignement">Saignement</option>
+            <option value="Infection">Infection</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label>
+            <input type="checkbox" name="ddimThrombosis" value="oui" />Phlébite ou embolie pulmonaire</label>
+          <label>
+            <input type="checkbox" name="ddimStroke" value="oui" />AVC</label>
+          <label>
+            <input type="checkbox" name="ddimInjury" value="oui" />Blessure au
+            thorax (arme blanche ou à feu)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs de consommation</legend>
+          <label>
+            <input type="checkbox" name="ddimAlcohol" value="oui" />Consomme
+            de l'alcool
+          </label>
+          <label>
+            <input type="checkbox" name="ddimTobacco" value="oui" />Fume du
+            tabac
+          </label>
+          <label>
+            <input type="checkbox" name="ddimSoftDrugs" value="oui" />Consomme
+            drogue(s) douce(s)
+          </label>
+          <label>
+            <input type="checkbox" name="ddimHardDrugs" value="oui" />Consomme
+            drogue(s) dure(s)</label>
+        </fieldset>
+      </form>
+      <button id="generateDDimButton">Générer des D-Dimères</button>
+      <i id="ddimClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="ddimResult"></div>
+    </section>
+    <section class="container" id="sugarSection">
+      <h2>Glycémie et HbA1C (diabète etc)</h2>
+      <form id="sugarContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte</legend>
+          <select id="sugarContextSelect" name="sugarContext">
+            <option value="Normal">Normal</option>
+            <option value="Chimio">Chimio</option>
+            <option value="Infection">Infection</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label>
+            <input type="checkbox" name="sugarGesta" value="oui" />Diabète
+            gestationnel non traité</label>
+          <label>
+            <input type="checkbox" name="sugarTreated" value="oui" />Diabète
+            traité</label>
+          <label>
+            <input type="checkbox" name="sugarUntreated" value="oui" />Diabète
+            non ou mal traité</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs de consommation</legend>
+          <label>
+            <input type="checkbox" name="sugarAlcohol" value="oui" />Consomme
+            de l'alcool
+          </label>
+          <label>
+            <input type="checkbox" name="sugarHardDrugs" value="oui" />Consomme drogue(s) dure(s)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs liés au style de vie</legend>
+          <label><input type="checkbox" name="sugarFood" value="oui" />Mauvaise
+            alimentation</label>
+          <label>
+            <input type="checkbox" name="sugarSport" value="oui" />Activité
+            physique régulière
+          </label>
+          <label><input type="checkbox" name="sugarSedentary" value="oui" />Sédentarité</label>
+        </fieldset>
+      </form>
+      <button id="generateSugarButton">Générer Glycémie et HbA1c</button>
+      <i id="sugarClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="sugarResult"></div>
+    </section>
+    <section class="container" id="ealSection">
+      <h2>Bilan lipidique</h2>
+      <form id="ealContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte :</legend>
+          <select id="ealContextSelect" name="ealContext">
+            <option value="Normal">Normal</option>
+            <option value="Grossesse">Grossesse</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label>
+            <input type="checkbox" name="ealSugar" value="oui" />Diabète non
+            ou mal traité
+          </label>
+          <label>
+            <input type="checkbox" name="ealTreated" value="oui" />Traitement
+            pour le cholestérol
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs de consommation</legend>
+          <label>
+            <input type="checkbox" name="ealAlcohol" value="oui" />Consomme de
+            l'alcool
+          </label>
+          <label><input type="checkbox" name="ealTobacco" value="oui" />Fume du
+            tabac
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs liés au style de vie</legend>
+          <label><input type="checkbox" name="ealFood" value="oui" />Mauvaise
+            alimentation</label>
+          <label>
+            <input type="checkbox" name="ealSport" value="oui" />Activité
+            physique régulière
+          </label>
+          <label><input type="checkbox" name="ealSedentary" value="oui" />Sédentarité</label>
+        </fieldset>
+      </form>
+      <button id="generateEALButton">Générer un bilan lipidique</button>
+      <i id="ealClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="ealResult"></div>
+    </section>
+    <section class="container" id="kidneySection">
+      <h2>Générer un bilan rénal</h2>
+      <form id="kidneyContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte</legend>
+          <select id="kidneyContextSelect" name="kidneyContext">
+            <option value="Normal">Normal</option>
+            <option value="Insuffisance Rénale">Insuffisance rénale</option>
+            <option value="Grossesse">Grossesse</option>
+            <option value="Chimio">Chimio</option>
+            <option value="Saignement">Saignement</option>
+            <option value="Infection">Infection</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label>
+            <input type="checkbox" name="kidneyGesta" value="oui" />Diabète
+            gestationnel non traité</label>
+          <label>
+            <input type="checkbox" name="kidneyTreated" value="oui" />Diabète
+            traité</label>
+          <label>
+            <input type="checkbox" name="kidneyUntreated" value="oui" />Diabète non ou mal traité</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs de consommation</legend>
+          <label>
+            <input type="checkbox" name="kidneyAlcohol" value="oui" />Consomme
+            de l'alcool
+          </label>
+          <label>
+            <input type="checkbox" name="kidneyTobacco" value="oui" />Fume du
+            tabac
+          </label>
+          <label>
+            <input type="checkbox" name="kidneySoftDrugs" value="oui" />Consomme drogue(s) douce(s)
+          </label>
+          <label>
+            <input type="checkbox" name="kidneyHardDrugs" value="oui" />Consomme drogue(s) dure(s)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs liés au style de vie</legend>
+          <label><input type="checkbox" name="kidneyFood" value="oui" />Mauvaise
+            alimentation</label>
+          <label>
+            <input type="checkbox" name="kidneySport" value="oui" />Activité
+            physique régulière
+          </label>
+          <label><input type="checkbox" name="kidneySedentary" value="oui" />Sédentarité</label>
+        </fieldset>
+      </form>
+      <button id="generateKidneyButton">Générer un bilan rénal</button>
+      <i id="kidneyClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="kidneyResult"></div>
+    </section>
+    <section class="container" id="liverSection">
+      <h2>Générer un bilan hépatique</h2>
+      <form id="liverContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte</legend>
+          <select id="liverContextSelect" name="liverContext">
+            <option value="Normal">Normal</option>
+            <option value="Grossesse">Grossesse</option>
+            <option value="Chimio">Chimio</option>
+            <option value="Infection">Infection</option>
+            <option value="Hépatite">Hépatite virale</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label>
+            <input type="checkbox" name="liverGesta" value="oui" />Diabète
+            gestationnel non traité</label>
+          <!-- <label>
               <input type="checkbox" name="liverCholestase" value="oui" />Cholestase
               gravidique</label
             > -->
-            <label>
-              <input type="checkbox" name="liverTreated" value="oui" />Diabète
-              traité</label
-            >
-            <label>
-              <input type="checkbox" name="liverUntreated" value="oui" />Diabète
-              non ou mal traité</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs de consommation</legend>
-            <label>
-              <input type="checkbox" name="liverAlcohol" value="oui" />Consomme
-              de l'alcool
-            </label>
-            <label>
-              <input type="checkbox" name="liverTobacco" value="oui" />Fume du
-              tabac
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="liverSoftDrugs"
-                value="oui"
-              />Consomme drogue(s) douce(s)
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="liverHardDrugs"
-                value="oui"
-              />Consomme drogue(s) dure(s)</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs liés au style de vie</legend>
-            <label
-              ><input type="checkbox" name="liverFood" value="oui" />Mauvaise
-              alimentation</label
-            >
-            <label>
-              <input type="checkbox" name="liverSport" value="oui" />Activité
-              physique régulière
-            </label>
-            <label
-              ><input
-                type="checkbox"
-                name="liverSedentary"
-                value="oui"
-              />Sédentarité</label
-            >
-          </fieldset>
-        </form>
-        <button id="generateLiverButton">Générer un bilan hépatique</button>
-        <i id="liverClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="liverResult"></div>
-      </section>
-      <section class="container" id="urineSection">
-        <h2>Générer une chimie urinaire</h2>
-        <form id="urineContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte</legend>
-            <select id="urineContextSelect" name="urineContext">
-              <option value="Normal">Normal</option>
-              <option value="Grossesse">Grossesse</option>
-              <option value="Chimio">Chimio</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label>
-              <input type="checkbox" name="urineGesta" value="oui" />Diabète
-              gestationnel non traité</label
-            >
-            <label>
-              <input type="checkbox" name="urineTreated" value="oui" />Diabète
-              traité</label
-            >
-            <label>
-              <input type="checkbox" name="urineUntreated" value="oui" />Diabète
-              non ou mal traité</label
-            >
-            <label>
-              <input
-                type="checkbox"
-                name="urineInsuf"
-                value="oui"
-              />Insuffisance rénale</label
-            >
-            <label>
-              <input
-                type="checkbox"
-                name="urineInfection"
-                value="oui"
-              />Infection urinaire</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs de consommation</legend>
-            <label>
-              <input type="checkbox" name="urineAlcohol" value="oui" />Consomme
-              de l'alcool
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="urineHardDrugs"
-                value="oui"
-              />Consomme drogue(s) dure(s)</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs liés au style de vie</legend>
-            <label
-              ><input type="checkbox" name="urineFood" value="oui" />Mauvaise
-              alimentation</label
-            >
-            <label>
-              <input type="checkbox" name="urineSport" value="oui" />Activité
-              physique régulière
-            </label>
-            <label
-              ><input
-                type="checkbox"
-                name="urineSedentary"
-                value="oui"
-              />Sédentarité</label
-            >
-          </fieldset>
-        </form>
-        <button id="generateUrineButton">Générer la chimie urinaire</button>
-        <i id="urineClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="urineResult"></div>
-      </section>
-      <section class="container" id="tropoSection">
-        <h2>Générer Troponine</h2>
-        <form id="tropoContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte</legend>
-            <select id="tropoContextSelect" name="tropoContext">
-              <option value="Normal">Normal</option>
-              <option value="Infarctus">Crise cardiaque</option>
-              <option value="Sepsis">Septicémie (sepsis)</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label>
-              <input
-                type="checkbox"
-                name="tropoHeart"
-                value="oui"
-              />Insuffisance cardiaque
-            </label>
-            <label>
-              <input type="checkbox" name="tropoStroke" value="oui" />AVC
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="tropoThrombosis"
-                value="oui"
-              />Embolie pulmonaire
-            </label>
-            <label>
-              <input type="checkbox" name="tropoInjury" value="oui" />Blessure
-              au thorax
-            </label>
-            <label>
-              <input type="checkbox" name="tropoLiver" value="oui" />Trouble
-              hépatique
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="tropoKidney"
-                value="oui"
-              />Insuffisance rénale
-            </label>
-          </fieldset>
-        </form>
-        <button id="generateTropoButton">Générer Troponine</button>
-        <i id="tropoClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="tropoResult"></div>
-      </section>
-      <section class="container" id="vitaminsSection">
-        <h2>Vitamines B9, B12 et D</h2>
-        <form id="vitaminsContextForm">
-          <fieldset>
-            <legend>Sélectionnez un contexte</legend>
-            <select id="vitaminsContextSelect" name="vitaminsContext">
-              <option value="Normal">Normal</option>
-              <option value="Grossesse">Grossesse</option>
-              <option value="Chimio">Chimio</option>
-            </select>
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs médicaux</legend>
-            <label
-              ><input
-                type="checkbox"
-                name="vitaminsBleeding"
-                value="oui"
-              />Ulcère à l'estomac qui saigne</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                name="vitaminsLeukemia"
-                value="oui"
-              />Leucémie</label
-            >
-            <label
-              ><input type="checkbox" name="vitaminsCancer" value="oui" />Autre
-              cancer</label
-            >
-            <label
-              ><input type="checkbox" name="vitaminsLiver" value="oui" />Trouble
-              hépatique</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                name="vitaminsInsuf"
-                value="oui"
-              />Insuffisance rénale</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs de consommation</legend>
-            <label
-              ><input
-                type="checkbox"
-                name="vitaminsAlcohol"
-                value="oui"
-              />Consomme de l'alcool</label
-            >
-            <label
-              ><input type="checkbox" name="vitaminsTobacco" value="oui" />Fume
-              du tabac
-            </label>
-            <label
-              ><input
-                type="checkbox"
-                name="vitaminsSoftDrugs"
-                value="oui"
-              />Consomme drogue(s) douce(s)</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                name="vitaminsHardDrugs"
-                value="oui"
-              />Consomme drogue(s) dure(s)</label
-            >
-          </fieldset>
-          <fieldset>
-            <legend>Facteurs liés au style de vie</legend>
-            <label
-              ><input type="checkbox" name="vitaminsFood" value="oui" />Mauvaise
-              alimentation</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                name="vitaminsSport"
-                value="oui"
-              />Activité physique régulière</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                name="vitaminsSedentary"
-                value="oui"
-              />Sédentarité</label
-            >
-            <label
-              ><input type="checkbox" name="vitaminsOutside" value="oui" />Est
-              souvent dehors</label
-            >
-            <label
-              ><input type="checkbox" name="vitaminsInside" value="oui" />Sort
-              rarement</label
-            >
-          </fieldset>
-        </form>
-        <button id="generateVitaminsButton">Générer Vitamines</button>
-        <i id="vitaminsClose" class="fa-solid fa-xmark hidden"></i>
-        <div id="vitaminsResult"></div>
-      </section>
-    </main>
-    <footer><i id="arrowUp" class="fa-solid fa-arrow-up"></i></footer>
-    <script src="./JS/index.js"></script>
-    <script src="./JS/biologie/dico.js"></script>
-    <script src="./JS/biologie/biologie.js"></script>
-  </body>
+          <label>
+            <input type="checkbox" name="liverTreated" value="oui" />Diabète
+            traité</label>
+          <label>
+            <input type="checkbox" name="liverUntreated" value="oui" />Diabète
+            non ou mal traité</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs de consommation</legend>
+          <label>
+            <input type="checkbox" name="liverAlcohol" value="oui" />Consomme
+            de l'alcool
+          </label>
+          <label>
+            <input type="checkbox" name="liverTobacco" value="oui" />Fume du
+            tabac
+          </label>
+          <label>
+            <input type="checkbox" name="liverSoftDrugs" value="oui" />Consomme drogue(s) douce(s)
+          </label>
+          <label>
+            <input type="checkbox" name="liverHardDrugs" value="oui" />Consomme drogue(s) dure(s)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs liés au style de vie</legend>
+          <label><input type="checkbox" name="liverFood" value="oui" />Mauvaise
+            alimentation</label>
+          <label>
+            <input type="checkbox" name="liverSport" value="oui" />Activité
+            physique régulière
+          </label>
+          <label><input type="checkbox" name="liverSedentary" value="oui" />Sédentarité</label>
+        </fieldset>
+      </form>
+      <button id="generateLiverButton">Générer un bilan hépatique</button>
+      <i id="liverClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="liverResult"></div>
+    </section>
+    <section class="container" id="urineSection">
+      <h2>Générer une chimie urinaire</h2>
+      <form id="urineContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte</legend>
+          <select id="urineContextSelect" name="urineContext">
+            <option value="Normal">Normal</option>
+            <option value="Grossesse">Grossesse</option>
+            <option value="Chimio">Chimio</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label>
+            <input type="checkbox" name="urineGesta" value="oui" />Diabète
+            gestationnel non traité</label>
+          <label>
+            <input type="checkbox" name="urineTreated" value="oui" />Diabète
+            traité</label>
+          <label>
+            <input type="checkbox" name="urineUntreated" value="oui" />Diabète
+            non ou mal traité</label>
+          <label>
+            <input type="checkbox" name="urineInsuf" value="oui" />Insuffisance rénale</label>
+          <label>
+            <input type="checkbox" name="urineInfection" value="oui" />Infection urinaire</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs de consommation</legend>
+          <label>
+            <input type="checkbox" name="urineAlcohol" value="oui" />Consomme
+            de l'alcool
+          </label>
+          <label>
+            <input type="checkbox" name="urineHardDrugs" value="oui" />Consomme drogue(s) dure(s)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs liés au style de vie</legend>
+          <label><input type="checkbox" name="urineFood" value="oui" />Mauvaise
+            alimentation</label>
+          <label>
+            <input type="checkbox" name="urineSport" value="oui" />Activité
+            physique régulière
+          </label>
+          <label><input type="checkbox" name="urineSedentary" value="oui" />Sédentarité</label>
+        </fieldset>
+      </form>
+      <button id="generateUrineButton">Générer la chimie urinaire</button>
+      <i id="urineClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="urineResult"></div>
+    </section>
+    <section class="container" id="tropoSection">
+      <h2>Générer Troponine</h2>
+      <form id="tropoContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte</legend>
+          <select id="tropoContextSelect" name="tropoContext">
+            <option value="Normal">Normal</option>
+            <option value="Infarctus">Crise cardiaque</option>
+            <option value="Sepsis">Septicémie (sepsis)</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label>
+            <input type="checkbox" name="tropoHeart" value="oui" />Insuffisance cardiaque
+          </label>
+          <label>
+            <input type="checkbox" name="tropoStroke" value="oui" />AVC
+          </label>
+          <label>
+            <input type="checkbox" name="tropoThrombosis" value="oui" />Embolie pulmonaire
+          </label>
+          <label>
+            <input type="checkbox" name="tropoInjury" value="oui" />Blessure
+            au thorax
+          </label>
+          <label>
+            <input type="checkbox" name="tropoLiver" value="oui" />Trouble
+            hépatique
+          </label>
+          <label>
+            <input type="checkbox" name="tropoKidney" value="oui" />Insuffisance rénale
+          </label>
+        </fieldset>
+      </form>
+      <button id="generateTropoButton">Générer Troponine</button>
+      <i id="tropoClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="tropoResult"></div>
+    </section>
+    <section class="container" id="vitaminsSection">
+      <h2>Vitamines B9, B12 et D</h2>
+      <form id="vitaminsContextForm">
+        <fieldset>
+          <legend>Sélectionnez un contexte</legend>
+          <select id="vitaminsContextSelect" name="vitaminsContext">
+            <option value="Normal">Normal</option>
+            <option value="Grossesse">Grossesse</option>
+            <option value="Chimio">Chimio</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs médicaux</legend>
+          <label><input type="checkbox" name="vitaminsBleeding" value="oui" />Ulcère à l'estomac qui saigne</label>
+          <label><input type="checkbox" name="vitaminsLeukemia" value="oui" />Leucémie</label>
+          <label><input type="checkbox" name="vitaminsCancer" value="oui" />Autre
+            cancer</label>
+          <label><input type="checkbox" name="vitaminsLiver" value="oui" />Trouble
+            hépatique</label>
+          <label><input type="checkbox" name="vitaminsInsuf" value="oui" />Insuffisance rénale</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs de consommation</legend>
+          <label><input type="checkbox" name="vitaminsAlcohol" value="oui" />Consomme de l'alcool</label>
+          <label><input type="checkbox" name="vitaminsTobacco" value="oui" />Fume
+            du tabac
+          </label>
+          <label><input type="checkbox" name="vitaminsSoftDrugs" value="oui" />Consomme drogue(s) douce(s)</label>
+          <label><input type="checkbox" name="vitaminsHardDrugs" value="oui" />Consomme drogue(s) dure(s)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Facteurs liés au style de vie</legend>
+          <label><input type="checkbox" name="vitaminsFood" value="oui" />Mauvaise
+            alimentation</label>
+          <label><input type="checkbox" name="vitaminsSport" value="oui" />Activité physique régulière</label>
+          <label><input type="checkbox" name="vitaminsSedentary" value="oui" />Sédentarité</label>
+          <label><input type="checkbox" name="vitaminsOutside" value="oui" />Est
+            souvent dehors</label>
+          <label><input type="checkbox" name="vitaminsInside" value="oui" />Sort
+            rarement</label>
+        </fieldset>
+      </form>
+      <button id="generateVitaminsButton">Générer Vitamines</button>
+      <i id="vitaminsClose" class="fa-solid fa-xmark hidden"></i>
+      <div id="vitaminsResult"></div>
+    </section>
+  </main>
+  <footer><i id="arrowUp" class="fa-solid fa-arrow-up"></i></footer>
+  <script src="./JS/index.js"></script>
+  <script src="./JS/biologie/dico.js"></script>
+  <script src="./JS/biologie/biologie.js"></script>
+</body>
+
 </html>

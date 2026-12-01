@@ -68,14 +68,6 @@ function getRandomElement(dictionary) {
 }
 //? Sélectionner un élément aléatoire d'un dictionnaire <--
 
-//? --> Recharger la page
-//* Recharge toute la page (le plus simple pour tout remettre à zéro,
-//* car certains formulaires sont supprimés de la page au fil des choix)
-function reloadPage() {
-  location.reload();
-}
-//? Recharger la page <--
-
 //? --> Calculer une moyenne depuis plusieurs dictionnaires
 function calculerMoyenneObjets(...objets) {
   if (objets.length === 0) {

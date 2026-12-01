@@ -1,0 +1,178 @@
+@import "../Utils/mixins";
+@import "../Utils/variables";
+
+// Page presentation.html (présentation du projet)
+.presentation {
+
+  // Les blocs de texte de la présentation sont alignés à gauche et prennent toute la largeur
+  .presentation__text {
+    width: 100%;
+
+    p,
+    li {
+      font-size: 1.05rem;
+    }
+
+    ul {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .code {
+      font-family: "Inconsolata", monospace;
+      color: $quatre;
+    }
+  }
+
+  // Image avec légende (capture d'écran, aperçu de PDF)
+  figure {
+    margin: 20px 0 0;
+    text-align: center;
+
+    img {
+      display: block;
+      max-width: 100%;
+      margin: 0 auto;
+      border: 1px solid $cinq;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s;
+
+      &:hover {
+        transform: scale(1.02);
+      }
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: $six;
+    }
+  }
+
+  // Grille de cartes (une carte par document)
+  .presentation__docs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+
+    // Variante à 3 cartes côte à côte (section "Exemple complet")
+    &--trois {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    // Variante à 1 seule carte, centrée (Figure 5)
+    &--un {
+      grid-template-columns: minmax(0, 330px);
+      justify-content: center;
+    }
+  }
+
+  .presentation__doc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background-color: $cinq;
+    border-radius: 10px;
+    padding: 15px;
+
+    h3 {
+      margin: 0;
+      color: $six;
+      text-align: center;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    figure {
+      margin: 0;
+
+      img {
+        // Fond blanc pour que la page PDF ressemble à une feuille
+        background-color: $deux;
+        // width/height "auto" : l'image garde ses proportions
+        // (sinon les attributs width/height du HTML la déforment)
+        width: auto;
+        height: auto;
+        max-height: 330px;
+      }
+    }
+  }
+
+  // Tableau "choix du formulaire -> analyses prescrites"
+  .presentation__table {
+    width: 100%;
+
+    table {
+      width: 100%;
+
+      td {
+        text-align: left;
+      }
+    }
+  }
+}
+
+// Fenêtre modale (balise <dialog>) qui affiche la capture ou le PDF par-dessus la page
+.modal {
+  box-sizing: border-box;
+  width: 90vw;
+  height: 90vh;
+  padding: 50px 20px 20px;
+  border: none;
+  border-radius: 15px;
+  background-color: $trois;
+  box-shadow: 0 8px 8px rgba(0, 0, 0, 0.25);
+
+  // Fond sombre derrière la fenêtre
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+  }
+
+  // Le contenu prend toute la place disponible
+  .modal__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+      background-color: $deux;
+    }
+  }
+
+  // Croix de fermeture en haut à droite
+  #modalClose {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+
+    &:hover {
+      color: $six;
+    }
+  }
+}

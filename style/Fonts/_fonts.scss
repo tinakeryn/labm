@@ -2,29 +2,45 @@
 @import "../Utils/variables";
 
 @import url("https://fonts.googleapis.com/css2?family=Inconsolata&display=swap");
+
 * {
   color: $texte;
   font-family: Arial, Helvetica, sans-serif, monospace;
 }
+
 h1 {
   font-size: 2rem;
 }
+
 p {
   font-size: 1.2rem;
 }
+
 button {
   font-size: 1.1rem;
 }
+
+strong {
+  color: $six;
+}
+
 #bloodTypeResult {
   font-size: 2rem;
 }
+
 .result {
   font-family: "Inconsolata", monospace;
 }
+
 .fa-person-digging {
   font-size: 5rem;
   color: $quatre;
 }
+
 .important {
   color: $huit;
+}
+
+.highlight {
+  color: $highlight;
 }
