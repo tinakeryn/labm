@@ -1,9 +1,7 @@
-const hcgSection = document.getElementById("hcgSection");
-//? --> Réinitialiser les sections
-hcgReload.addEventListener("click", () => {
-  reloadContainer(hcgReload, hcgSection);
-});
-//? Réinitialiser les sections <--
+//? --> Réinitialiser la page
+const hcgReload = document.getElementById("hcgReload");
+hcgReload.addEventListener("click", reloadPage);
+//? Réinitialiser la page <--
 
 //? --> Générer un taux de βHCG
 const generateHcgButton = document.getElementById("generateHcgButton");
@@ -14,6 +12,8 @@ let gestation;
 
 //* Récupérer le nombre de bébé(s)
 function getNumberOfBabies() {
+  // On repart de zéro : sans menu "nombre de bébés" (fausse couche), le nombre est "Non applicable"
+  numberOfBabies = "Non applicable";
   const numberOfBabiesSelect = document.getElementById("babyCountSelect");
   // Si le nombre de bébé(s) est rendu aléatoire
   if (numberOfBabiesSelect) {
@@ -115,19 +115,15 @@ function formatNumberWithSpaces(number) {
   return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F");
 }
 
-//* Gérer l'activation et la désactivation du bouton
-function changeButtonState(selector, button) {
-  if (selector) {
-    selector.addEventListener("change", () => {
-      if (selector.value) {
-        button.disabled = false;
-        button.classList.remove("disabledButton");
-      } else {
-        button.disabled = true;
-        button.classList.add("disabledButton");
-      }
-    });
-  }
+//* Activer le bouton uniquement quand TOUS les menus du formulaire sont remplis
+//* (nombre de bébés, stade de grossesse, grossesse à risque... ou raison + stade pour une fausse couche)
+function updateHcgButtonState() {
+  const extraForm = document.getElementById("extraForm");
+  const selects = extraForm ? Array.from(extraForm.querySelectorAll("select")) : [];
+  const allFilled = selects.length > 0 && selects.every((select) => select.value !== "");
+
+  generateHcgButton.disabled = !allFilled;
+  generateHcgButton.classList.toggle("disabledButton", !allFilled);
 }
 
 //* Générer un taux de βHCG aléatoire
@@ -220,9 +216,6 @@ function createMiscarriage(form) {
       selectedReason === "nonViable"
     ) {
       createPregnancyStageField(form, selectedReason);
-      const pregnancyStageSelect = document.getElementById("pregnancyStageSelect");
-      // Activer le bouton lorsque le stage de grossesse est sélectionné
-      changeButtonState(pregnancyStageSelect, generateHcgButton);
     }
   });
 
@@ -356,15 +349,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       hcgContextForm.insertAdjacentElement("afterend", extraForm);
 
-      const pregnancyStageSelect = document.getElementById("pregnancyStageSelect");
-      if (hcgContextSelect) {
-        hcgContextSelect.addEventListener("change", () => {
-          // Si une option est sélectionnée, activer le bouton
-          generateHcgButton.disabled = true;
-          generateHcgButton.classList.add("disabledButton");
-        });
-      }
-      changeButtonState(pregnancyStageSelect, generateHcgButton);
+      // Le bouton se réactive dès que tous les menus du formulaire sont remplis
+      extraForm.addEventListener("change", updateHcgButtonState);
+      updateHcgButtonState();
     }
   });
 
@@ -462,7 +449,7 @@ function createHcgTable(hcgResult) {
 </table>
 <p class="resultParagraph"><span class="important">*</span> Les données "nombre de bébé(s)" et "stade de grossesse" sont à titre purement
           <span class="important">indicatif</span> ! <br />Seule l'échographie réalisée par un
-          gynécoloque fait foi. <br />Ne pas donner ces infos aux joueurs autres que gynéco !
+          gynécologue fait foi. <br />Ne pas donner ces infos aux joueurs autres que gynéco !
         </p>`;
   hcgResultDiv.innerHTML += hcgTableHTML;
 }
@@ -524,6 +511,8 @@ generateHcgButton.addEventListener("click", () => {
   if (selectedPregnancyStage) {
     const hcgResult = generateRandomHcg(selectedPregnancyStage);
     createHcgTable(hcgResult);
+    document.getElementById("hcgResult").classList.remove("hidden");
+    document.getElementById("hcgClose").classList.remove("hidden");
   } else {
     alert("Veuillez remplir tous les champs.");
   }
@@ -538,39 +527,54 @@ const hgpoLimits = {
   oneHour: 1.8, // 1 heure post-charge
   twoHours: 1.53, // 2 heures post-charge
 };
-// Générer des valeurs HGPO aléatoires en tenant compte des seuils diagnostiques
-function generateHGPOResult() {
-  const fasting = (Math.random() * 0.3 + 0.7).toFixed(2); // Entre 0.7 et 1.0
-  const oneHour = (Math.random() * 0.4 + 1.4).toFixed(2); // Entre 1.4 et 1.8
-  const twoHours = (Math.random() * 0.3 + 1.2).toFixed(2); // Entre 1.2 et 1.5
+// Probabilité (entre 0 et 1) d'obtenir un diabète gestationnel : 0.3 = 3 chances sur 10
+const gestationalDiabetesChance = 0.3;
 
-  // Affichage du diagnostic basé sur les résultats
-  let diagnosis = "Résultat normal";
-  if (
-    parseFloat(fasting) >= hgpoLimits.fasting ||
-    parseFloat(oneHour) >= hgpoLimits.oneHour ||
-    parseFloat(twoHours) >= hgpoLimits.twoHours
-  ) {
-    diagnosis = "Diabète gestationnel suspecté";
+//* Nombre aléatoire entre min et max
+function randomBetween(min, max) {
+  return Math.random() * (max - min) + min;
+}
+//* Arrondir à 2 décimales
+function round2(number) {
+  return Math.round(number * 100) / 100;
+}
+//* Afficher avec une virgule (0.83 => "0,83")
+function formatGlycemia(number) {
+  return number.toFixed(2).replace(".", ",");
+}
+
+// Générer des valeurs HGPO aléatoires, avec ou sans diabète gestationnel
+function generateHGPOResult() {
+  // Par défaut, les 3 valeurs sont sous leur seuil
+  const values = {
+    fasting: round2(randomBetween(0.7, 0.91)),
+    oneHour: round2(randomBetween(1.4, 1.79)),
+    twoHours: round2(randomBetween(1.2, 1.52)),
+  };
+
+  // En cas de diabète gestationnel, au moins une valeur (tirée au hasard) dépasse son seuil
+  if (Math.random() < gestationalDiabetesChance) {
+    const keys = Object.keys(values);
+    const highKey = keys[Math.floor(Math.random() * keys.length)];
+    values[highKey] = round2(randomBetween(hgpoLimits[highKey], hgpoLimits[highKey] + 0.3));
   }
 
-  return {
-    fasting,
-    oneHour,
-    twoHours,
-    diagnosis,
-  };
+  // Le diagnostic est calculé à partir des valeurs finales
+  const isDiabetic = Object.keys(values).some((key) => values[key] >= hgpoLimits[key]);
+  const diagnosis = isDiabetic ? "Diabète gestationnel suspecté" : "Résultat normal";
+
+  return { ...values, diagnosis };
 }
 // Événement de clic pour générer le résultat HGPO
 document.getElementById("generateHGPOButton").addEventListener("click", function () {
   const hgpoResult = generateHGPOResult();
   const resultDiv = document.getElementById("hgpoResult");
 
-  resultDiv.classList.remove("hidden"); // Affiche l'antibiogramme
+  resultDiv.classList.remove("hidden"); // Affiche le résultat
 
-  resultDiv.innerHTML = `À jeun : ${hgpoResult.fasting} g/L
-    <br>1 heure : ${hgpoResult.oneHour} g/L
-    <br>2 heures : ${hgpoResult.twoHours} g/L
+  resultDiv.innerHTML = `À jeun : ${formatGlycemia(hgpoResult.fasting)} g/L
+    <br>1 heure : ${formatGlycemia(hgpoResult.oneHour)} g/L
+    <br>2 heures : ${formatGlycemia(hgpoResult.twoHours)} g/L
     <br><strong>Diagnostic :</strong> ${hgpoResult.diagnosis}  `;
 
   showNextElement("generateHGPOButton");
@@ -613,6 +617,12 @@ function calculateT21Risk(age, nuchalThickness) {
     finalRisk,
   };
 }
+//* Donner la conclusion à partir du risque (ex : "1/270" => "Risque modéré")
+function interpretT21Risk(risk) {
+  const denominator = parseInt(risk.split("/")[1]);
+  const threshold = riskThresholds.find((item) => denominator >= item.min);
+  return threshold ? threshold.text : "Conclusion non disponible";
+}
 //* Faire le calcul au clic ou en appuyant sur Entrée
 document.getElementById("generateT21Button").addEventListener("click", function () {
   const dobInput = document.getElementById("dobInput").value;
@@ -639,7 +649,7 @@ document.getElementById("generateT21Button").addEventListener("click", function 
   const { finalRisk } = calculateT21Risk(age, nuchalInput);
 
   // Obtenir l’interprétation à partir du dictionnaire
-  const riskConclusion = riskInterpretation[finalRisk] || "Conclusion non disponible";
+  const riskConclusion = interpretT21Risk(finalRisk);
 
   // Affichage du résultat
   const t21ResultElement = document.getElementById("t21Result");
@@ -699,6 +709,9 @@ scrollToSection("generateT21Button", "t21Section");
 //? Afficher toute la section au clic sur le bouton <--
 
 //? Masquer la section au clic sur la croix
+document.getElementById("hcgClose").addEventListener("click", function () {
+  hideElements(["hcgClose", "hcgResult"]);
+});
 document.getElementById("hgpoClose").addEventListener("click", function () {
   hideElements(["hgpoClose", "hgpoResult"]);
 });

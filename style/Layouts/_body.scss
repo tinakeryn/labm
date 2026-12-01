@@ -11,3 +11,25 @@ body {
   font-family: "Arial", sans-serif; // Police par défaut
   line-height: 1.6; // Amélioration de la lisibilité
 }
+
+// Message "utilisez un PC" : caché par défaut, affiché sur les écrans de moins de 800px
+.mobileWarning {
+  display: none;
+  @media (max-width: 800px) {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+    text-align: center;
+    background-color: $un;
+    .fa-desktop {
+      font-size: 4rem;
+      color: $quatre;
+    }
+  }
+}

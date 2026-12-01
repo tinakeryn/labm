@@ -857,10 +857,6 @@ generateUrineButton.addEventListener("click", () => {
     randomUrine = getRandomElement(pregnancyUrine);
   } else if (selectedContext === "Chimio") {
     randomUrine = getRandomElement(chemoUrine);
-  } else if (selectedContext === "Infection") {
-    randomUrine = getRandomElement(infectionUrine);
-  } else if (selectedContext === "Hépatite") {
-    randomUrine = getRandomElement(hepatitisUrine);
   } else {
     alert("Veuillez choisir un contexte !");
     return;

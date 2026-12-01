@@ -1,162 +1,49 @@
-//! ECBU
-//* Générer un germe urinaire aléatoire
-// Fonction pour générer un germe aléatoire à partir du dictionnaire des germes urinaires
-function generateUrinaryGerm() {
-  const randomIndex = Math.floor(Math.random() * urinaryGerms.length);
-  return urinaryGerms[randomIndex];
+//! Fonctions communes à ECBU, ECBC et ORL
+//* Choisir un germe au hasard dans une liste
+function getRandomGerm(germList) {
+  return germList[Math.floor(Math.random() * germList.length)];
 }
-//* Générer un antibiogramme urinaire
-// Fonction pour générer un antibiogramme virtuel
-function generateAntibiogram(germe) {
+//* Générer un antibiogramme : "Sensible" ou "Résistant" pour chaque antibiotique de la liste
+function generateAntibiogram(germe, atbList) {
+  const isFungus = fungalGerms.includes(germe);
+  const knownResistances = (resistancesConnues[germe] || []).flatMap((name) => [
+    name,
+    ...(atbAliases[name] || []),
+  ]);
+
   const antibiogram = {};
-
-  // Obtenir les résistances connues pour le germe
-  const resistances = resistancesConnues[germe] || [];
-  const antibiogramKeys = [...urinaryATB];
-
-  // Assurer au moins une sensibilité
-  const sensitivityIndex = Math.floor(Math.random() * antibiogramKeys.length);
-  antibiogram[antibiogramKeys[sensitivityIndex]] = "Sensible";
-
-  // Générer aléatoirement les résultats de l'antibiogramme
-  antibiogramKeys.forEach((atb) => {
-    if (!antibiogram[atb]) {
-      // Si l'antibiotique n'est pas encore attribué
-      antibiogram[atb] = resistances.includes(atb) ? "Résistant" : "Sensible";
-    }
+  atbList.forEach((atb) => {
+    // Un champignon n'est testé qu'avec des antifongiques, une bactérie qu'avec des antibiotiques
+    if (antifungalATB.includes(atb) !== isFungus) return;
+    antibiogram[atb] = knownResistances.includes(atb) ? "Résistant" : "Sensible";
   });
-
   return antibiogram;
 }
-// Fonction pour formater les résultats selon l'ordre de urinaryATB
-function formatAntibiogram(antibiogram) {
-  const orderedResults = [];
-  urinaryATB.forEach((atb) => {
-    orderedResults.push(`${atb}: ${antibiogram[atb] || "Non testé"}`);
+//* Formater l'antibiogramme dans l'ordre de la liste
+function formatAntibiogram(antibiogram, atbList) {
+  return atbList.map((atb) => `${atb}: ${antibiogram[atb] || "Non testé"}`).join("\n");
+}
+//* Afficher le germe et son antibiogramme au clic sur le bouton
+function setupGermButton(prefix, germList, atbList) {
+  const buttonId = `generate${prefix.toUpperCase()}GermButton`;
+  document.getElementById(buttonId).addEventListener("click", function () {
+    const germe = getRandomGerm(germList);
+    const antibiogram = generateAntibiogram(germe, atbList);
+
+    const resultElement = document.getElementById(`${prefix}Result`);
+    resultElement.textContent = `Germe : ${germe}`;
+    resultElement.classList.remove("hidden");
+
+    const atbResultElement = document.getElementById(`${prefix}ATBResult`);
+    atbResultElement.textContent = "Antibiogramme :\n\n" + formatAntibiogram(antibiogram, atbList);
+    atbResultElement.classList.remove("hidden");
+
+    showNextElement(buttonId);
   });
-  return orderedResults.join("\n");
 }
-//* Fonction qui génère un ECBU au clic
-// Événement de clic sur le bouton de génération de germe pour l'ECBU
-document.getElementById("generateECBUGermButton").addEventListener("click", function () {
-  const germe = generateUrinaryGerm();
-  const antibiogram = generateAntibiogram(germe);
-
-  const ecbuResultElement = document.getElementById("ecbuResult");
-  ecbuResultElement.textContent = `Germe : ${germe}`;
-  ecbuResultElement.classList.remove("hidden"); // Affiche le germe
-
-  const ecbuATBResultElement = document.getElementById("ecbuATBResult");
-  ecbuATBResultElement.textContent = "Antibiogramme :\n\n" + formatAntibiogram(antibiogram);
-  ecbuATBResultElement.classList.remove("hidden"); // Affiche l'antibiogramme
-
-  showNextElement("generateECBUGermButton");
-});
-//! ECBC
-//* Générer un germe ECBC aléatoire
-// Fonction pour générer un germe aléatoire à partir du dictionnaire des germes pulmonaires
-function generatePulmonaryGerm() {
-  const randomIndex = Math.floor(Math.random() * pulmonaryGerms.length);
-  return pulmonaryGerms[randomIndex];
-}
-//* Générer un antibiogramme ECBC
-function generatePulmonaryAntibiogram(germe) {
-  const antibiogram = {};
-
-  // Obtenir les résistances connues pour le germe
-  const resistances = resistancesConnues[germe] || [];
-  const antibiogramKeys = [...pulmonaryATB];
-
-  // Assurer au moins une sensibilité
-  const sensitivityIndex = Math.floor(Math.random() * antibiogramKeys.length);
-  antibiogram[antibiogramKeys[sensitivityIndex]] = "Sensible";
-
-  // Générer aléatoirement les résultats de l'antibiogramme
-  antibiogramKeys.forEach((atb) => {
-    if (!antibiogram[atb]) {
-      // Si l'antibiotique n'est pas encore attribué
-      antibiogram[atb] = resistances.includes(atb) ? "Résistant" : "Sensible";
-    }
-  });
-
-  return antibiogram;
-}
-// Fonction pour formater les résultats selon l'ordre de pulmonaryATB
-function formatPulmonaryAntibiogram(antibiogram) {
-  const orderedResults = [];
-  pulmonaryATB.forEach((atb) => {
-    orderedResults.push(`${atb}: ${antibiogram[atb] || "Non testé"}`);
-  });
-  return orderedResults.join("\n");
-}
-//* Fonction qui génère un ECBC au clic
-// Événement de clic sur le bouton de génération de germe pour l'ECBC
-document.getElementById("generateECBCGermButton").addEventListener("click", function () {
-  const germe = generatePulmonaryGerm();
-  const antibiogram = generatePulmonaryAntibiogram(germe);
-
-  const ecbcResultElement = document.getElementById("ecbcResult");
-  ecbcResultElement.textContent = `Germe : ${germe}`;
-  ecbcResultElement.classList.remove("hidden"); // Affiche le germe
-
-  const ecbcATBResultElement = document.getElementById("ecbcATBResult");
-  ecbcATBResultElement.textContent =
-    "Antibiogramme :\n\n" + formatPulmonaryAntibiogram(antibiogram);
-  ecbcATBResultElement.classList.remove("hidden"); // Affiche l'antibiogramme
-
-  showNextElement("generateECBCGermButton");
-});
-//! ORL
-//* Générer un germe ORL aléatoire
-// Fonction pour générer un germe aléatoire à partir du dictionnaire des germes ORL
-function generateOrlGerm() {
-  const randomIndex = Math.floor(Math.random() * orlGerms.length);
-  return orlGerms[randomIndex];
-}
-//* Générer un antibiogramme ORL
-function generateOrlAntibiogram(germe) {
-  const antibiogram = {};
-
-  // Obtenir les résistances connues pour le germe
-  const resistances = resistancesConnues[germe] || [];
-  const antibiogramKeys = [...orlATB];
-
-  // Assurer au moins une sensibilité
-  const sensitivityIndex = Math.floor(Math.random() * antibiogramKeys.length);
-  antibiogram[antibiogramKeys[sensitivityIndex]] = "Sensible";
-
-  // Générer aléatoirement les résultats de l'antibiogramme
-  antibiogramKeys.forEach((atb) => {
-    if (!antibiogram[atb]) {
-      // Si l'antibiotique n'est pas encore attribué
-      antibiogram[atb] = resistances.includes(atb) ? "Résistant" : "Sensible";
-    }
-  });
-
-  return antibiogram;
-}
-// Fonction pour formater les résultats selon l'ordre de orlATB
-function formatOrlAntibiogram(antibiogram) {
-  const orderedResults = [];
-  orlATB.forEach((atb) => {
-    orderedResults.push(`${atb}: ${antibiogram[atb] || "Non testé"}`);
-  });
-  return orderedResults.join("\n");
-}
-//* Fonction qui génère un résultat de prélèvement ORL au clic
-document.getElementById("generateORLGermButton").addEventListener("click", function () {
-  const germe = generateOrlGerm();
-  const antibiogram = generateOrlAntibiogram(germe);
-
-  const orlResultElement = document.getElementById("orlResult");
-  orlResultElement.textContent = `Germe : ${germe}`;
-  orlResultElement.classList.remove("hidden"); // Affiche le germe
-
-  const orlATBResultElement = document.getElementById("orlATBResult");
-  orlATBResultElement.textContent = "Antibiogramme :\n\n" + formatOrlAntibiogram(antibiogram);
-  orlATBResultElement.classList.remove("hidden"); // Affiche l'antibiogramme
-  showNextElement("generateORLGermButton");
-});
+setupGermButton("ecbu", urinaryGerms, urinaryATB);
+setupGermButton("ecbc", pulmonaryGerms, pulmonaryATB);
+setupGermButton("orl", orlGerms, orlATB);
 //? Générer des germes aléatoires <--
 
 //? --> Afficher toute la section au clic sur le bouton

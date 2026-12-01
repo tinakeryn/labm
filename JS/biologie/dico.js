@@ -1915,33 +1915,6 @@ const untreatedSugar = {
     hba1c: 8.7,
   },
 };
-//* Dictionnaire "sugar" en cas d'insuffisance rénale
-const kidneySugar = {
-  "kidney.1": {
-    gly: 1.25,
-    hba1c: 7.5,
-  },
-  "kidney.2": {
-    gly: 1.3,
-    hba1c: 7.8,
-  },
-  "kidney.3": {
-    gly: 1.22,
-    hba1c: 7.4,
-  },
-  "kidney.4": {
-    gly: 1.28,
-    hba1c: 7.6,
-  },
-  "kidney.5": {
-    gly: 1.35,
-    hba1c: 7.9,
-  },
-  "kidney.6": {
-    gly: 1.27,
-    hba1c: 7.7,
-  },
-};
 //* Dictionnaire "sugar" en cas de consommation d'alcool
 const alcoholSugar = {
   "alcohol.1": {

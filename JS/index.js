@@ -68,11 +68,13 @@ function getRandomElement(dictionary) {
 }
 //? Sélectionner un élément aléatoire d'un dictionnaire <--
 
-//? --> Recharger la section
-function reloadContainer(iconId, sectionId) {
+//? --> Recharger la page
+//* Recharge toute la page (le plus simple pour tout remettre à zéro,
+//* car certains formulaires sont supprimés de la page au fil des choix)
+function reloadPage() {
   location.reload();
 }
-//? Recharger la section <--
+//? Recharger la page <--
 
 //? --> Calculer une moyenne depuis plusieurs dictionnaires
 function calculerMoyenneObjets(...objets) {
@@ -113,7 +115,11 @@ function calculerMoyenneObjets(...objets) {
         clé === "b12" ||
         clé === "vitd" ||
         clé === "una" ||
-        clé === "uk"
+        clé === "uk" ||
+        clé === "tp" ||
+        clé === "tca" ||
+        clé === "ddim" ||
+        clé === "cl"
       ) {
         moyenne = Math.round(moyenne).toFixed(0);
       }
@@ -129,7 +135,8 @@ function calculerMoyenneObjets(...objets) {
         clé === "trigly" ||
         clé === "tropo" ||
         clé === "ucr" ||
-        clé === "ug"
+        clé === "ug" ||
+        clé === "up"
       ) {
         moyenne = (Math.round(moyenne * 100) / 100).toFixed(2);
       }

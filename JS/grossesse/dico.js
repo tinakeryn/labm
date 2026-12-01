@@ -121,22 +121,14 @@ const risksByAge = {
   ">42": "1/20",
 };
 
-const riskInterpretation = {
-  "1/1500": "Risque très faible",
-  "1/1000": "Risque très faible",
-  "1/900": "Risque faible",
-  "1/800": "Risque faible",
-  "1/600": "Risque faible",
-  "1/500": "Risque faible",
-  "1/400": "Risque faible",
-  "1/270": "Risque modéré",
-  "1/200": "Risque modéré",
-  "1/150": "Risque modéré",
-  "1/100": "Risque élevé",
-  "1/70": "Risque élevé",
-  "1/50": "Risque élevé",
-  "1/40": "Risque très élevé",
-  "1/30": "Risque très élevé",
-  "1/20": "Risque très élevé",
-};
+//* Seuils d'interprétation : on regarde le chiffre en dessous du "1/"
+//* (ex : pour 1/270 on regarde 270). Plus ce chiffre est petit, plus le risque est élevé.
+//* Les seuils sont lus de haut en bas : le premier qui correspond gagne.
+const riskThresholds = [
+  { min: 1000, text: "Risque très faible" }, // 1/1000 ou moins
+  { min: 400, text: "Risque faible" }, // de 1/400 à 1/999
+  { min: 150, text: "Risque modéré" }, // de 1/150 à 1/399
+  { min: 50, text: "Risque élevé" }, // de 1/50 à 1/149
+  { min: 0, text: "Risque très élevé" }, // plus de 1/50
+];
 //? Dictionnaires T21 <--

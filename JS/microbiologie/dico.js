@@ -35,7 +35,7 @@ const urinaryATB = [
   "Nitrofurantoïne",
   "Pivmécillinam",
   "Tétracycline",
-  "Triméthroprime + sulfamides",
+  "Triméthoprime + sulfamides",
 ];
 const pulmonaryATB = [
   "Amoxicilline + acide clavulanique",
@@ -66,15 +66,15 @@ const resistancesConnues = {
   "Escherichia coli": ["Ciprofloxacine", "Nitrofurantoïne"],
   "Klebsiella pneumoniae": [
     "Amoxicilline + acide clavulanique",
-    "Triméthroprime + sulfamides",
+    "Triméthoprime + sulfamides",
     "Ceftriaxone",
   ],
   "Proteus mirabilis": ["Ciprofloxacine", "Gentamicine"],
   "Pseudomonas aeruginosa": ["Ciprofloxacine", "Fosfomycine", "Ceftriaxone"],
-  "Staphylococcus saprophyticus": ["Triméthroprime + sulfamides", "Ciprofloxacine"],
+  "Staphylococcus saprophyticus": ["Triméthoprime + sulfamides", "Ciprofloxacine"],
   "Enterococcus faecalis": [
     "Amoxicilline + acide clavulanique",
-    "Triméthroprime + sulfamides",
+    "Triméthoprime + sulfamides",
     "Nitrofurantoïne",
   ],
   "Streptococcus pneumoniae": ["Céphalosporines", "Azithromycine"],
@@ -88,4 +88,16 @@ const resistancesConnues = {
   "Moraxella catarrhalis": ["Amoxicilline"],
   "Fusobacterium necrophorum": [],
   "Corynebacterium diphtheriae": [],
+};
+//* Les champignons ne sont testés qu'avec des antifongiques, les bactéries qu'avec des antibiotiques
+const fungalGerms = ["Candida albicans"];
+const antifungalATB = ["Fluconazole", "Itraconazole"];
+//* Quand une résistance est écrite avec un nom de famille (ou un nom absent des tableaux),
+//* on indique ici quels antibiotiques des tableaux sont concernés.
+//* Les noms qui n'ont pas d'équivalent dans les tableaux (Ampicilline, Amoxicilline, Pénicilline)
+//* n'ont aucun effet : on peut les ajouter ici si besoin.
+const atbAliases = {
+  Céphalosporines: ["Ceftriaxone", "Céfixime", "Céfuroxime"],
+  Methicillin: ["Amoxicilline + acide clavulanique", "Ceftriaxone", "Céfixime", "Céfuroxime"],
+  Tétracycline: ["Doxycycline"],
 };
