@@ -7,12 +7,6 @@ main {
     top: 20px;
     left: 20px;
     z-index: 1000;
-    // Sous 1175px de large le menu fixe recouvrirait le contenu :
-    // il redevient un bloc normal, placé au-dessus des sections
-    @media (max-width: 1174px) {
-      position: static;
-      padding: 0 20px;
-    }
     ul {
       li {
         list-style: none;
@@ -114,7 +108,7 @@ main {
     }
     button {
       background-color: $buttonColor;
-      color: $cinq;
+      color: $buttonTextColor;
       height: 45px;
       border: none;
       border-radius: 25px;
@@ -227,6 +221,7 @@ main {
             width: 30px;
           }
           input[type="checkbox"] {
+            accent-color: $sept;
             cursor: pointer;
           }
         }

@@ -26,11 +26,11 @@ button {
 
 .fa-person-digging {
   font-size: 5rem;
-  color: #a3c1da;
+  color: #c6a878;
 }
 
 .important {
-  color: #a3c1da;
+  color: #e88a8a;
 }
 
 #hcgSection form input,
@@ -73,7 +73,7 @@ body {
   }
   .mobileWarning .fa-desktop {
     font-size: 4rem;
-    color: #a3c1da;
+    color: #c6a878;
   }
 }
 
@@ -116,7 +116,7 @@ main nav ul li {
 }
 main nav ul li .icone {
   font-size: 1.7rem;
-  color: #a3c1da;
+  color: #c6a878;
   width: 30px;
   text-align: center;
 }
@@ -126,10 +126,10 @@ main nav ul li a {
 main nav ul li a .fa-solid {
   width: 20px;
   text-align: center;
-  color: #a3c1da;
+  color: #c6a878;
 }
 main nav ul li a:hover {
-  color: #7fb3d5;
+  color: #e3d8b8;
 }
 main .container {
   position: relative;
@@ -148,7 +148,7 @@ main .container h2 {
 }
 main .container p .reload:hover {
   cursor: pointer;
-  color: #a3c1da;
+  color: #c6a878;
 }
 main .container .indexTitle a {
   text-decoration: none;
@@ -156,16 +156,16 @@ main .container .indexTitle a {
 main .container .indexTitle a .fa-solid {
   width: 20px;
   text-align: center;
-  color: #a3c1da;
+  color: #c6a878;
 }
 main .container .indexTitle a:hover {
-  color: #7fb3d5;
+  color: #e3d8b8;
 }
 main .container .indexTitle .fa-solid {
   width: 25px;
   margin-right: 5px;
   text-align: center;
-  color: #a3c1da;
+  color: #c6a878;
 }
 main .container .indexUl {
   margin-top: -10px;
@@ -176,7 +176,7 @@ main .container .indexUl li {
 }
 main .container .indexUl li .icone {
   font-size: 1.7rem;
-  color: #a3c1da;
+  color: #c6a878;
   width: 30px;
   text-align: center;
 }
@@ -186,17 +186,17 @@ main .container .indexUl li a {
 main .container .indexUl li a .fa-solid {
   width: 20px;
   text-align: center;
-  color: #a3c1da;
+  color: #c6a878;
 }
 main .container .indexUl li a:hover {
-  color: #7fb3d5;
+  color: #e3d8b8;
 }
 main .container .hidden {
   display: none;
 }
 main .container button {
-  background-color: #a3c1da;
-  color: #444444;
+  background-color: #c6a878;
+  color: #2b2b2b;
   height: 45px;
   border: none;
   border-radius: 25px;
@@ -206,11 +206,11 @@ main .container button {
 }
 main .container button:hover {
   transform: translateY(-2px);
-  background-color: #7fb3d5;
+  background-color: #e3d8b8;
   color: #3a3a3a;
 }
 main .container button:active {
-  background-color: #7fa8cb;
+  background-color: rgb(182.859375, 144.890625, 84.140625);
   transform: translateY(0);
 }
 main .container .disabledButton {
@@ -229,7 +229,7 @@ main .container .fa-xmark {
 }
 main .container .fa-xmark:hover {
   cursor: pointer;
-  color: #7fb3d5;
+  color: #e3d8b8;
 }
 main .container #t21Close {
   top: 300px;
@@ -258,7 +258,7 @@ main .container form select:hover {
 main .container form fieldset {
   display: flex;
   flex-direction: column;
-  border: 1px solid #a3c1da;
+  border: 1px solid #c6a878;
   align-content: flex-start;
   gap: 5px;
 }
@@ -273,13 +273,14 @@ main .container form fieldset select {
   align-self: center;
 }
 main .container form fieldset legend {
-  color: #7fb3d5;
+  color: #e3d8b8;
   text-align: center;
 }
 main .container form fieldset label input {
   width: 30px;
 }
 main .container form fieldset label input[type=checkbox] {
+  accent-color: #ae4242;
   cursor: pointer;
 }
 main .container #nfsContextForm,
@@ -383,7 +384,7 @@ main .container div table td {
 }
 main .container div table th,
 main .container div table .tdTitle {
-  color: #7fb3d5;
+  color: #e3d8b8;
 }
 main .container div .resultParagraph {
   font-size: 1rem;
