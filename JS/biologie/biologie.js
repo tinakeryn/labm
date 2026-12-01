@@ -43,7 +43,7 @@ generateNfsButton.addEventListener("click", () => {
   const selectedContext = nfsContextSelect.value;
   const injury = document.querySelector('input[name="nfsInjury"]:checked') ? true : false;
   const liver = document.querySelector('input[name="nfsLiver"]:checked') ? true : false;
-  const bleedingNFS = document.querySelector('input[name="nfsBleeding"]:checked') ? true : false;
+  const bleeding = document.querySelector('input[name="nfsBleeding"]:checked') ? true : false;
   const nfsLeukemia = document.querySelector('input[name="nfsLeukemia"]:checked') ? true : false;
   const nfsInsuf = document.querySelector('input[name="nfsInsuf"]:checked') ? true : false;
   const nfsInfarct = document.querySelector('input[name="nfsInfarct"]:checked') ? true : false;
@@ -54,7 +54,7 @@ generateNfsButton.addEventListener("click", () => {
 
   const randomInjuryNFS = applyFactor(getRandomElement(injuryNFS), injury);
   const randomLiverNFS = applyFactor(getRandomElement(liverNFS), liver);
-  const randomBleedingNFS = applyFactor(getRandomElement(bleedingNFS), bleedingNFS);
+  const randomBleedingNFS = applyFactor(getRandomElement(bleedingNFS), bleeding);
   const randomLeukemiaNFS = applyFactor(getRandomElement(leukemiaNFS), nfsLeukemia);
   const randomInsufNFS = applyFactor(getRandomElement(insufNFS), nfsInsuf);
   const randomInfarctNFS = applyFactor(getRandomElement(infarctNFS), nfsInfarct);
@@ -725,7 +725,7 @@ generateLiverButton.addEventListener("click", () => {
   const onSoftDrugs = document.querySelector('input[name="liverSoftDrugs"]:checked') ? true : false;
   const onHardDrugs = document.querySelector('input[name="liverHardDrugs"]:checked') ? true : false;
   const gesta = document.querySelector('input[name="liverGesta"]:checked') ? true : false;
-  const cholestase = document.querySelector('input[name="liverCholestase"]:checked') ? true : false;
+  // const cholestase = document.querySelector('input[name="liverCholestase"]:checked') ? true : false;
   const treated = document.querySelector('input[name="liverTreated"]:checked') ? true : false;
   const untreated = document.querySelector('input[name="liverUntreated"]:checked') ? true : false;
   const food = document.querySelector('input[name="liverFood"]:checked') ? true : false;
@@ -737,7 +737,7 @@ generateLiverButton.addEventListener("click", () => {
   const randomSoftDrugsLiver = applyFactor(getRandomElement(softDrugsLiver), onSoftDrugs);
   const randomHardDrugsLiver = applyFactor(getRandomElement(hardDrugsLiver), onHardDrugs);
   const randomGestaLiver = applyFactor(getRandomElement(gestaLiver), gesta);
-  const randomCholestaseLiver = applyFactor(getRandomElement(cholestaseLiver), cholestase);
+  // const randomCholestaseLiver = applyFactor(getRandomElement(cholestaseLiver), cholestase);
   const randomTreatedLiver = applyFactor(getRandomElement(treatedLiver), treated);
   const randomUntreatedLiver = applyFactor(getRandomElement(untreatedLiver), untreated);
   const randomFoodLiver = applyFactor(getRandomElement(foodLiver), food);
@@ -767,7 +767,7 @@ generateLiverButton.addEventListener("click", () => {
     randomSoftDrugsLiver,
     randomHardDrugsLiver,
     randomGestaLiver,
-    randomCholestaseLiver,
+    // randomCholestaseLiver,
     randomTreatedLiver,
     randomUntreatedLiver,
     randomFoodLiver,
@@ -833,10 +833,8 @@ generateUrineButton.addEventListener("click", () => {
   const gesta = document.querySelector('input[name="urineGesta"]:checked') ? true : false;
   const treated = document.querySelector('input[name="urineTreated"]:checked') ? true : false;
   const untreated = document.querySelector('input[name="urineUntreated"]:checked') ? true : false;
-  const insufUrine = document.querySelector('input[name="insufUrine"]:checked') ? true : false;
-  const infectionUrine = document.querySelector('input[name="infectionUrine"]:checked')
-    ? true
-    : false;
+  const insuf = document.querySelector('input[name="urineInsuf"]:checked') ? true : false;
+  const infection = document.querySelector('input[name="urineInfection"]:checked') ? true : false;
   const food = document.querySelector('input[name="urineFood"]:checked') ? true : false;
   const sport = document.querySelector('input[name="urineSport"]:checked') ? true : false;
   const sedentary = document.querySelector('input[name="urineSedentary"]:checked') ? true : false;
@@ -846,7 +844,8 @@ generateUrineButton.addEventListener("click", () => {
   const randomGestaUrine = applyFactor(getRandomElement(gestaUrine), gesta);
   const randomTreatedUrine = applyFactor(getRandomElement(treatedUrine), treated);
   const randomUntreatedUrine = applyFactor(getRandomElement(untreatedUrine), untreated);
-  const randomInsufUrine = applyFactor(getRandomElement(insufUrine), insufUrine);
+  const randomInsufUrine = applyFactor(getRandomElement(insufUrine), insuf);
+  const randomInfectionUrine = applyFactor(getRandomElement(infectionUrine), infection);
   const randomFoodUrine = applyFactor(getRandomElement(foodUrine), food);
   const randomSportUrine = applyFactor(getRandomElement(sportUrine), sport);
   const randomSedentaryUrine = applyFactor(getRandomElement(sedentaryUrine), sedentary);
@@ -875,6 +874,7 @@ generateUrineButton.addEventListener("click", () => {
     randomTreatedUrine,
     randomUntreatedUrine,
     randomInsufUrine,
+    randomInfectionUrine,
     randomFoodUrine,
     randomSportUrine,
     randomSedentaryUrine
